@@ -62,13 +62,13 @@ Xuefang Cao, MD, MS, PhD | 2004-2008 | Assistant Professor, University of Maryla
 Jacqueline Payton, MD, PhD | 2005-2009 | Associate Professor, Washington University
 John Welch, MD, PhD | 2007-2010 | Associate Professor, Washington University
 Lukas Wartman, MD | 2008-2013 | Assistant Professor, Washington University
-Jeffrey Klco, MD, PhD | 2010-2014 | Associate Member, St. Jude Research Hospital
-Angela Verdoni, PhD | 2010-2016 | Scientific Director, Vitalant
+Jeffrey Klco, MD, PhD | 2010-2014 | Associate Member, St. Jude Research Hospital | https://www.stjude.org/research/labs/klco-lab.html
+Angela Verdoni, PhD | 2010-2016 | Scientific Director, Vitalant | https://www.linkedin.com/in/angela-m-verdoni-phd-dabmgg-83094a149/
 David Spencer, MD, PhD | 2011-2016 | Associate Professor, Washington University | https://www.davidspencerlab.org/
 Matt Christopher, MD, PhD | 2014-2018 | Assistant Professor, Washington University
 David Chen, MD, PhD | 2015-2021 | Assistant Professor, Washington University | https://sites.wustl.edu/chenlab/
 Francesca Ferraro, MD, PhD | 2017-2021 | Assistant Professor, Washington University | https://ferrarolab.com/
-Amanda Smith | 2016-2022 | Senior Scientist, Incyte Corporation
+Amanda Smith, PhD | 2016-2022 | Associate Director, Incyte Corporation | https://www.linkedin.com/in/amanda-smith-33a889160/
 Casey Katerndahl, PhD | 2016-2024 | Assistant Professor, Indiana University School of Medicine | https://medicine.iu.edu/faculty-labs/katerndahl
 Ryan Day, MD, PhD | 2019-2025 | Assistant Professor, Washington University | https://oncology.wustl.edu/people/ryan-b-day-md-phd/
 
@@ -84,11 +84,11 @@ Sujan Shresta, PhD | 1993-1999 | Professor, La Jolla Institute of Allergy & Immu
 Dori Thomas, PhD | 1996-2001 | CEO, Synthesis Therapeutics
 Hilary Johnson, MD, PhD* | 1997-2002 | Practice, University of Iowa
 Andrew Lane, MD, PhD* | 2000-2004 | Professor, Dana-Farber Cancer Institute
-Andy Bredemeyer, PhD | 2001-2006 | Lead Bioinformatician, PierianDx
+Andy Bredemeyer, PhD | 2001-2006 | Associate Director, Illumina | https://www.linkedin.com/in/andybredemeyer/
 Sheng Cai, MD, PhD* | 2004-2009 | Instructor, Memorial Sloan Kettering
 Nicole Grieselhuber, MD, PhD* | | Assistant Professor of Medicine, Ohio State
 Margaret Young, MD, PhD* | 2007-2011 | Assistant Professor of Pediatrics, Washington University
-Cheng Li, PhD | 2008-2014 | VP, Spotlight Therapeutics
+Cheng 'Cynthia' Li, PhD | 2008-2014 | Senior Director, External Innovation Oncology, Eli Lilly | https://www.linkedin.com/in/cheng-cynthia-li-phd-3a170423/
 Christopher Cole, MD, PhD* | 2010-2014 | Medical Director, Palleon Pharmaceuticals | https://www.linkedin.com/in/christopher-cole-md-phd/
 David Russler-Germain, MD, PhD* | 2011-2015 | Assistant Professor of Medicine, Washington University | https://oncology.wustl.edu/people/david-a-russler-germain-md-phd/
 Shamika Ketkar, MS, PhD | 2013-2018 | Assistant Professor, Baylor College of Medicine | https://www.linkedin.com/in/shamika-ketkar-4b301a72/
@@ -96,17 +96,17 @@ Yang Li, PhD | 2016-2023 | Staff Scientist, Washington University
 Kevin (Tiankai) Yin* | 2023-2026 | Medical Student, Washington University (MSTP)
 
 == Master's Trainees ==
-Mackenzie Ford | 2004-2005 | Director, Global Clinical Development, Merck
+Mackenzie Ford, MD | 2004-2005 | Senior Medical Director, Global Clinical Development, Merck | https://www.linkedin.com/in/mfordmd/
 Ian Ferguson | 2017-2018 | Dermatology Resident, Washington University
 
 == Staff ==
-Sai Mukund Ramakrishnan | -2026 | | | Bioinformatician
-Leslie Sutton | | PhD Candidate, Washington University | | Tech
-Stephanie Richardson | | Clinical Coordinator, Washington University | | Tech
+Sai Mukund Ramakrishnan | -2026 | | https://www.linkedin.com/in/saimukund/ | Bioinformatician
+Leslie Sutton | | PhD Candidate, Washington University | https://www.linkedin.com/in/leslie-sutton-5b66351b0/ | Tech
+Stephanie Richardson | | Medical Student, Case Western Reserve University | https://www.linkedin.com/in/stephanie-richardson-md/ | Tech
 Haley Abel, PhD | | Assistant Professor, Washington University | | Assistant Professor
 
 == Medical Student Researchers ==
 Phillip Horwitz, MD | 1995 |
 
 == Undergraduate Researchers and Post-Baccs ==
-Nicole Dallas | 2024-2026 | PhD Student, Washington University
+Nicole Dallas | 2024-2026 | PhD Student, Washington University | https://www.linkedin.com/in/ndallas/

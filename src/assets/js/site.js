@@ -296,4 +296,53 @@
     box.appendChild(prev); box.appendChild(next); box.appendChild(dots);
     sync();
   });
+
+  // ----- News year tabs: filter the page to one year (#year-2022), "All" shows everything -----
+  (function () {
+    var nav = document.querySelector('[data-news-tabs]');
+    if (!nav) return;
+    var tabs = nav.querySelectorAll('.news-tab');
+    var sections = document.querySelectorAll('.news-section');
+    function show(year, updateUrl) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-year') === year;
+        t.classList.toggle('active', on);
+        if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      });
+      sections.forEach(function (s) {
+        s.hidden = !(year === 'all' || s.getAttribute('data-year') === year);
+      });
+      if (updateUrl) {
+        try { history.replaceState(null, '', year === 'all' ? location.pathname : '#year-' + year); } catch (e) {}
+      }
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function (e) { e.preventDefault(); show(t.getAttribute('data-year'), true); });
+    });
+    var m = location.hash.match(/^#year-(\d{4})$/);
+    if (m && document.querySelector('.news-section[data-year="' + m[1] + '"]')) show(m[1], false);
+
+    // arrows: shown only while some years are scrolled out of view
+    var wrap = nav.parentNode;
+    var prev = wrap.querySelector('.news-tabs-arrow.prev');
+    var next = wrap.querySelector('.news-tabs-arrow.next');
+    function arrows() {
+      if (!prev || !next) return;
+      prev.hidden = nav.scrollLeft <= 2;
+      next.hidden = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2;
+    }
+    function step(dir) { nav.scrollBy({ left: dir * Math.max(120, nav.clientWidth * 0.7), behavior: 'smooth' }); }
+    if (prev && next) {
+      prev.addEventListener('click', function () { step(-1); });
+      next.addEventListener('click', function () { step(1); });
+      nav.addEventListener('scroll', arrows, { passive: true });
+      window.addEventListener('resize', arrows);
+      window.addEventListener('load', arrows);
+      if (window.ResizeObserver) new ResizeObserver(arrows).observe(nav);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(arrows);
+      var active = nav.querySelector('.news-tab.active');
+      if (active && active.offsetLeft + active.offsetWidth > nav.clientWidth) nav.scrollLeft = active.offsetLeft - 40;
+      arrows();
+    }
+  })();
 })();

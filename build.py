@@ -190,11 +190,10 @@ def load_news(path):
 def news_feed(items):
     if not items:
         return '<p class="pub-empty">News coming soon.</p>'
-    out, year = [], None
+    sections, order = {}, []
     for n in items:
-        if n["year"] != year:
-            year = n["year"]
-            out.append(f'<h3 class="news-year">{year}</h3>')
+        if n["year"] not in sections:
+            sections[n["year"]] = []; order.append(n["year"])
         files = [f.strip() for f in n["image"].split(";") if f.strip()]
         imgs = "".join(
             f'<img src="assets/img/news/{f}?v={img_v("news/" + f)}" class="news-photo" alt="" loading="lazy">'
@@ -205,14 +204,28 @@ def news_feed(items):
             img = f'<div class="news-photos">{imgs}</div>' if files else ""
         text = f'<p class="news-text">{_html.escape(n["text"], quote=False)}</p>' if n["text"] else ""
         credit = f'<p class="news-credit">{_html.escape(n["credit"], quote=False)}</p>' if n.get("credit") else ""
-        link = (f'<p class="news-link"><a href="{n["link"]}" target="_blank" rel="noopener">'
+        link = (f'<p class="news-link"><a href="{_html.escape(n["link"], quote=True)}" target="_blank" rel="noopener">'
                 f'Read more &rarr;</a></p>' if n["link"] else "")
-        out.append(
+        sections[n["year"]].append(
             '<article class="news-post">\n'
             f'{img}<div class="news-body">\n<p class="news-when">{n["label"]}</p>\n'
             f'<h4 class="news-title">{_html.escape(n["headline"], quote=False)}</h4>\n{text}{credit}{link}\n</div>\n</article>'
         )
-    return '<div class="section-card">\n' + "\n".join(out) + '\n</div>'
+    # year tabs: plain jump links without JavaScript; site.js turns them into a filter
+    tabs = ['<a class="news-tab active" href="news.html" data-year="all">All</a>'] + [
+        f'<a class="news-tab" href="#year-{y}" data-year="{y}">{y}</a>' for y in order]
+    nav = ('<div class="news-tabs-wrap">\n'
+           '<button type="button" class="news-tabs-arrow prev" aria-label="Show more recent years" hidden>&lsaquo;</button>\n'
+           '<nav class="news-tabs" data-news-tabs aria-label="Show news from one year">\n'
+           + "\n".join(tabs) + '\n</nav>\n'
+           '<button type="button" class="news-tabs-arrow next" aria-label="Show earlier years" hidden>&rsaquo;</button>\n'
+           '</div>\n')
+    blocks = []
+    for k, y in enumerate(order):
+        blocks.append(
+            f'<section class="news-section" id="year-{y}" data-year="{y}">\n'
+            f'<h3 class="news-year dot-{k % 4}">{y}</h3>\n' + "\n".join(sections[y]) + '\n</section>')
+    return nav + '<div class="section-card">\n' + "\n".join(blocks) + '\n</div>'
 
 
 def team_grid(members):

@@ -163,7 +163,7 @@ a {
 }
 a:hover { color: var(--accent-hover); background-size: 100% 1px; }
 .nav-link, .navbar-brand, .icon-link, .btn-pill, .dark-mode-toggle,
-.search-toggle, .profile-card a, .footer-copyright a, .chip, .search-result-item,
+.search-toggle, .profile-card a, .footer-copyright a, .chip, .news-tab, .search-result-item,
 .recent-pub-title, a.team-card, .team-card a, .pi-name-link, .pi-photo-link {
   background-image: none !important;
   padding-bottom: 0;
@@ -995,11 +995,13 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 /* ---- news page ------------------------------------------------------ */
 .section-card .news-year { margin: var(--space-10, 2.5rem) 0 var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border-color); font-size: 1.125rem; color: var(--text-secondary); }
 .section-card .news-year:first-child { margin-top: 0; }
+.news-section + .news-section .news-year { margin-top: var(--space-10); }
+.news-section[hidden] { display: none; }
 .news-year { display: flex; align-items: center; gap: var(--space-3); }
 .news-year::before { content: ""; flex: none; box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; background: var(--logo-red); }
-.news-year:nth-of-type(4n+2)::before { background: var(--logo-navy); }
-.news-year:nth-of-type(4n+3)::before { background: transparent; border: 2px solid var(--logo-red); }
-.news-year:nth-of-type(4n)::before { background: radial-gradient(circle closest-side, var(--logo-navy) 58%, transparent 62%); border: 2px solid var(--logo-navy); }
+.news-year.dot-1::before { background: var(--logo-navy); }
+.news-year.dot-2::before { background: transparent; border: 2px solid var(--logo-red); }
+.news-year.dot-3::before { background: radial-gradient(circle closest-side, var(--logo-navy) 58%, transparent 62%); border: 2px solid var(--logo-navy); }
 .news-post { display: grid; grid-template-columns: 320px 1fr; gap: var(--space-6); padding: var(--space-4) 0; }
 .news-photos { display: flex; gap: var(--space-3); align-items: flex-start; }
 .news-carousel { position: relative; width: 100%; display: block; }
@@ -1023,3 +1025,18 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 .news-link { font-size: 0.875rem; margin: var(--space-2) 0 0; }
 @media (max-width: 860px) { .news-post { grid-template-columns: 1fr; gap: var(--space-3); } .news-post:not(:has(.news-photos)) .news-body { grid-column: 1; } }
 @media (max-width: 640px) { .news-photos { flex-wrap: wrap; } .news-photo { height: 180px; } }
+
+/* ---- news year tabs: one row that scrolls sideways, arrows appear when years are hidden ---- */
+.news-tabs-wrap { position: relative; margin: var(--space-4) 0 var(--space-6); }
+.news-tabs { display: flex; flex-wrap: nowrap; gap: var(--space-2); overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; padding: 2px; }
+.news-tabs::-webkit-scrollbar { display: none; }
+.news-tab { flex: none; white-space: nowrap; display: inline-block; padding: 0.3rem 0.8rem; font-family: 'DM Sans', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; border-radius: var(--radius-full); background-color: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-color); transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast); }
+.news-tab:hover { color: var(--accent); border-color: var(--accent); }
+.news-tab.active { background-color: var(--accent); border-color: var(--accent); color: #fff; }
+[data-bs-theme="dark"] .news-tab.active { color: var(--bg-primary); }
+.news-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.news-tabs-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid var(--border-color); background-color: var(--bg-card); color: var(--text-primary); font-size: 1.35rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18); }
+.news-tabs-arrow[hidden] { display: none; }
+.news-tabs-arrow:hover { color: var(--accent); border-color: var(--accent); }
+.news-tabs-arrow.prev { left: -8px; }
+.news-tabs-arrow.next { right: -8px; }

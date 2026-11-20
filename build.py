@@ -168,8 +168,8 @@ def load_news(path):
         if not line or line.startswith("#"):
             continue
         parts = [p.strip() for p in line.split("|")]
-        parts += [""] * (5 - len(parts))
-        date, headline, text, link, image = parts[:5]
+        parts += [""] * (6 - len(parts))
+        date, headline, text, link, image, credit = parts[:6]
         m = re.fullmatch(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?", date)
         if not m or not headline or (m.group(2) and not 1 <= int(m.group(2)) <= 12):
             die(f"news.txt: bad line (need 'YYYY[-MM[-DD]] | headline | ...'): {line}")
@@ -182,7 +182,7 @@ def load_news(path):
             label = str(y)
         items.append({"sort": date + "-00" * (3 - date.count("-") - 1), "year": y,
                       "label": label, "headline": headline, "text": text,
-                      "link": link, "image": image})
+                      "link": link, "image": image, "credit": credit})
     items.sort(key=lambda i: i["sort"], reverse=True)
     return items
 
@@ -197,19 +197,20 @@ def news_feed(items):
             out.append(f'<h3 class="news-year">{year}</h3>')
         files = [f.strip() for f in n["image"].split(";") if f.strip()]
         imgs = "".join(
-            f'<img src="assets/img/news/{f}" class="news-photo" alt="" loading="lazy">'
+            f'<img src="assets/img/news/{f}?v={img_v("news/" + f)}" class="news-photo" alt="" loading="lazy">'
             for f in files)
         if len(files) > 2:
             img = f'<div class="news-photos news-carousel" data-carousel><div class="carousel-track">{imgs}</div></div>'
         else:
             img = f'<div class="news-photos">{imgs}</div>' if files else ""
         text = f'<p class="news-text">{_html.escape(n["text"], quote=False)}</p>' if n["text"] else ""
+        credit = f'<p class="news-credit">{_html.escape(n["credit"], quote=False)}</p>' if n.get("credit") else ""
         link = (f'<p class="news-link"><a href="{n["link"]}" target="_blank" rel="noopener">'
                 f'Read more &rarr;</a></p>' if n["link"] else "")
         out.append(
             '<article class="news-post">\n'
             f'{img}<div class="news-body">\n<p class="news-when">{n["label"]}</p>\n'
-            f'<h4 class="news-title">{_html.escape(n["headline"], quote=False)}</h4>\n{text}{link}\n</div>\n</article>'
+            f'<h4 class="news-title">{_html.escape(n["headline"], quote=False)}</h4>\n{text}{credit}{link}\n</div>\n</article>'
         )
     return '<div class="section-card">\n' + "\n".join(out) + '\n</div>'
 
@@ -220,13 +221,13 @@ def team_grid(members):
     pi = members[0]
     cards = []
     for m in members[1:]:
-        photo = f'<img src="assets/img/{m["photo"]}" class="team-photo" alt="{m["name"]}" loading="lazy">'
+        photo = f'<img src="assets/img/{m["photo"]}?v={img_v(m["photo"])}" class="team-photo" alt="{m["name"]}" loading="lazy">'
         head = (f'{photo}<h4 class="team-name">{m["name"]}</h4>'
                 f'<p class="team-info">{m["title"]}</p>')
         # whole card links to the member page; no nested <a> icon links here
         cards.append(f'<a class="team-card" href="member-{m["slug"]}.html">{head}</a>')
     pi_photo = (f'<a class="pi-photo-link" href="member-{pi["slug"]}.html" aria-label="{pi["name"]}: open profile">'
-                f'<img src="assets/img/{pi["photo"]}" class="pi-photo" alt="{pi["name"]}" loading="lazy"></a>')
+                f'<img src="assets/img/{pi["photo"]}?v={img_v(pi["photo"])}" class="pi-photo" alt="{pi["name"]}" loading="lazy"></a>')
     pi_name = f'<a href="member-{pi["slug"]}.html" class="pi-name-link">{pi["name"]}</a>'
     pi_card = (
         '<div class="section-card">\n<div class="pi-card">\n'
@@ -235,6 +236,14 @@ def team_grid(members):
         f'<div class="pi-links">{member_links_html(pi)}</div>\n</div>\n</div>\n</div>'
     )
     return f'{pi_card}\n<div class="team-grid">\n' + "\n".join(cards) + '\n</div>'
+
+
+def img_v(rel):
+    """Short content hash for an image under src/assets/img/, used as ?v= so browsers
+    re-download a photo whenever the file changes (the filename stays the same)."""
+    import hashlib
+    p = SRC / "assets" / "img" / rel
+    return hashlib.md5(p.read_bytes()).hexdigest()[:8] if p.exists() else "0"
 
 
 def alumni_box(alumni):
@@ -652,7 +661,7 @@ def main():
             f'{pubs_body}\n</div>' if m["match"] else "")
         ctx["member_name"] = m["name"]
         ctx["member_title"] = m["title"]
-        ctx["member_photo"] = m["photo"]
+        ctx["member_photo"] = f'{m["photo"]}?v={img_v(m["photo"])}'
         ctx["member_links"] = member_links_html(m)
         ctx["page_file"] = page_file
         ctx["page_title"] = m["name"]

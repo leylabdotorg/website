@@ -1,0 +1,26 @@
+# Ley Lab news.  Hand-edit this file, then run `python3 build.py`.
+#
+# Format: one post per line, fields separated by " | " (pipe).
+# Blank lines and lines starting with # are ignored. Order in this file doesn't
+# matter: the page sorts newest first and groups by year.
+#
+#   date | headline | text | link | image
+#     - date:     YYYY-MM-DD, or YYYY-MM / YYYY when the day or month isn't known
+#     - headline: short title
+#     - text:     one or two sentences (optional)
+#     - link:     URL to an article / announcement (optional; adds a "Read more" link)
+#     - image:    filename in src/assets/img/news/ (optional); for several images
+#                 separate filenames with ';' (3 or more become a photo carousel).
+
+2026-07 | Annual Ley Lab float trip | The Ley lab took a well-earned day off from lab for our annual float trip down the Meramec River. | | float-trip-2026.jpg
+2019-04 | Tim elected to the National Academy of Sciences. Congratulations, Tim! | | https://medicine.washu.edu/news/colonna-ley-elected-to-national-academy-of-sciences/ | tim-ley.jpg
+2026-08 | Tim elected to the American Philosophical Society. Congratulations, Tim! | | https://source.washu.edu/2026/08/ley-elected-to-the-american-philosophical-society/ | tim-ley.jpg
+2016-05 | Tim receives the 2016 Carl and Gerty Cori Faculty Achievement Award. Congratulations, Tim! | | https://siteman.washu.edu/ley-receive-2016-faculty-achievement-award/ | tim-ley.jpg
+2025 | Day lab opens at WashU | Ryan Day, a postdoctoral researcher in the Ley Lab, has officially opened his own lab at WashU. Congratulations, Ryan! | https://oncology.wustl.edu/people/ryan-b-day-md-phd/ | ryan-day.jpg
+2025-05 | Welcome, Rachel! | Rachel Baits, a PhD student in the Molecular Genetics and Genomics Program at WashU, has officially joined the Ley Lab. | | rachel-baits.jpg
+2026-07 | Welcome, Rebecca! | Rebecca Cunningham, MD, PhD, a postdoctoral fellow at WashU, has officially joined the Ley Lab. | | rebecca-cunningham.jpg
+2026-04 | Kevin defends his thesis. Congratulations, Kevin! | Kevin Yin, an MSTP student in the Developmental, Regenerative, & Stem Cell Biology program at WashU, successfully defended his thesis. Kevin will return to medical school to complete the MD portion of his training at WashU. We are grateful for his hard work and positive spirit, and proud of the research he conducted in the lab. Congratulations, Dr. Yin! | | kevin-defense-1.jpg;kevin-defense-2.jpg;kevin-defense-3.jpg;kevin-defense-4.jpg;kevin-defense-5.jpg;kevin-defense-6.jpg
+2024-12 | Ley lab alumni dinner at ASH 2024 | Every year at ASH, current and former Ley lab members gather for dinner. It's a great tradition with great people! | | ash-2024-dinner.jpg
+2025-12 | Ley lab alumni dinner at ASH 2025 | Every year at ASH, current and former Ley lab members gather for dinner. It's a great tradition with great people! | | ash-2025-dinner.jpg
+2025-07 | Annual Ley Lab float trip | The Ley lab took a well-earned day off from lab for our annual float trip down the Meramec River. | | float-trip-2025.jpg
+2024-08 | Annual Ley Lab float trip | The Ley lab took a well-earned day off from lab for our annual float trip down the Meramec River. | | float-trip-2024.jpg

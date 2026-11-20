@@ -257,4 +257,43 @@
       }, 150);
     });
   }
+
+  // ----- News photo carousels (scroll-snap track + arrows + dots) -----
+  document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var track = box.querySelector('.carousel-track');
+    var slides = track ? track.children : [];
+    if (!track || slides.length < 2) return;
+    var n = slides.length, cur = 0;
+    function mk(tag, cls, label, text) {
+      var el = document.createElement(tag);
+      el.className = cls; el.setAttribute('aria-label', label);
+      if (tag === 'button') el.type = 'button';
+      if (text) el.textContent = text;
+      return el;
+    }
+    var prev = mk('button', 'carousel-btn prev', 'Previous photo', '\u2039');
+    var next = mk('button', 'carousel-btn next', 'Next photo', '\u203A');
+    var dots = document.createElement('div'); dots.className = 'carousel-dots';
+    var dotEls = [];
+    for (var k = 0; k < n; k++) {
+      (function (idx) {
+        var d = mk('button', 'carousel-dot', 'Go to photo ' + (idx + 1));
+        d.addEventListener('click', function () { go(idx); });
+        dots.appendChild(d); dotEls.push(d);
+      })(k);
+    }
+    function go(i) {
+      cur = (i + n) % n;
+      track.scrollTo({ left: cur * track.clientWidth, behavior: 'smooth' });
+    }
+    function sync() {
+      cur = Math.round(track.scrollLeft / track.clientWidth);
+      dotEls.forEach(function (d, i) { d.classList.toggle('active', i === cur); });
+    }
+    prev.addEventListener('click', function () { go(cur - 1); });
+    next.addEventListener('click', function () { go(cur + 1); });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); });
+    box.appendChild(prev); box.appendChild(next); box.appendChild(dots);
+    sync();
+  });
 })();

@@ -7,8 +7,8 @@
   "url": "https://leylab.org",
   "photo": "tim-ley.jpg",
   "description": "The Ley Lab studies the genomics, epigenomics, and molecular mechanisms that drive acute myeloid leukemia (AML) at Washington University School of Medicine.",
-  "accent": "#8a1f2d",
-  "accent_hover": "#6f1923",
+  "accent": "#BA0C2E",
+  "accent_hover": "#81081F",
   "address_lines": ["629 Southwest Tower", "Division of Oncology, Campus Box 8007", "660 South Euclid Avenue", "St. Louis, MO 63110"],
   "phone": "314-362-8831",
   "lab_phone": "314-362-8832",
@@ -21,7 +21,8 @@
   "nav": [
     { "id": "home",         "label": "Home",         "file": "index.html" },
     { "id": "publications", "label": "Publications", "file": "publications.html" },
-    { "id": "team",         "label": "Team",         "file": "team.html" }
+    { "id": "team",         "label": "Team",         "file": "team.html" },
+    { "id": "news",         "label": "News",         "file": "news.html" }
   ],
   "socials": [
     { "id": "email",   "label": "Email",          "icon": "fa-solid fa-envelope", "href": "mailto:brittniblack@wustl.edu" },

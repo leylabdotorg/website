@@ -12,6 +12,7 @@ Publications come from src/data/publications.json (python3 update_publications.p
 and citation counts from src/data/citations.json (python3 fetch_citations.py).
 The team roster is src/data/team.txt.
 """
+import html as _html
 import json
 import re
 import shutil
@@ -95,9 +96,9 @@ def load_team(path):
 
     members: list of dicts {name, title, photo, match, email, scholar, github,
              website, slug, is_pi}
-    alumni:  list of dicts {name, years, position}
+    alumni:  list of dicts {name, years, position, link, group}
     """
-    members, alumni, section = [], [], "members"
+    members, alumni, section, group = [], [], "members", ""
     if not path.exists():
         return members, alumni
     for raw in path.read_text().splitlines():
@@ -106,6 +107,9 @@ def load_team(path):
             continue
         if line.upper().startswith("=== ALUMNI"):
             section = "alumni"
+            continue
+        if section == "alumni" and line.startswith("== ") and line.endswith(" =="):
+            group = line[3:-3].strip()
             continue
         parts = [p.strip() for p in line.split("|")]
         if section == "members":
@@ -120,11 +124,12 @@ def load_team(path):
                 "slug": slugify(name), "is_pi": not members,
             })
         else:
-            parts += [""] * (4 - len(parts))
-            name, years, position, link = parts[:4]
+            parts += [""] * (5 - len(parts))
+            name, years, position, link, role = parts[:5]
             if name:
                 alumni.append({"name": name, "years": years,
-                               "position": position, "link": link})
+                               "position": position, "link": link,
+                               "role": role, "group": group})
     return members, alumni
 
 
@@ -149,6 +154,66 @@ def member_links_html(m):
     return "\n".join(x for x in out if x)
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+
+
+def load_news(path):
+    """Parse src/data/news.txt -> list of dicts, newest first."""
+    items = []
+    if not path.exists():
+        return items
+    for raw in path.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        parts += [""] * (5 - len(parts))
+        date, headline, text, link, image = parts[:5]
+        m = re.fullmatch(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?", date)
+        if not m or not headline or (m.group(2) and not 1 <= int(m.group(2)) <= 12):
+            die(f"news.txt: bad line (need 'YYYY[-MM[-DD]] | headline | ...'): {line}")
+        y, mo, d = int(m.group(1)), m.group(2), m.group(3)
+        if d:
+            label = f"{MONTHS[int(mo) - 1]} {int(d)}, {y}"
+        elif mo:
+            label = f"{MONTHS[int(mo) - 1]} {y}"
+        else:
+            label = str(y)
+        items.append({"sort": date + "-00" * (3 - date.count("-") - 1), "year": y,
+                      "label": label, "headline": headline, "text": text,
+                      "link": link, "image": image})
+    items.sort(key=lambda i: i["sort"], reverse=True)
+    return items
+
+
+def news_feed(items):
+    if not items:
+        return '<p class="pub-empty">News coming soon.</p>'
+    out, year = [], None
+    for n in items:
+        if n["year"] != year:
+            year = n["year"]
+            out.append(f'<h3 class="news-year">{year}</h3>')
+        files = [f.strip() for f in n["image"].split(";") if f.strip()]
+        imgs = "".join(
+            f'<img src="assets/img/news/{f}" class="news-photo" alt="" loading="lazy">'
+            for f in files)
+        if len(files) > 2:
+            img = f'<div class="news-photos news-carousel" data-carousel><div class="carousel-track">{imgs}</div></div>'
+        else:
+            img = f'<div class="news-photos">{imgs}</div>' if files else ""
+        text = f'<p class="news-text">{_html.escape(n["text"], quote=False)}</p>' if n["text"] else ""
+        link = (f'<p class="news-link"><a href="{n["link"]}" target="_blank" rel="noopener">'
+                f'Read more &rarr;</a></p>' if n["link"] else "")
+        out.append(
+            '<article class="news-post">\n'
+            f'{img}<div class="news-body">\n<p class="news-when">{n["label"]}</p>\n'
+            f'<h4 class="news-title">{_html.escape(n["headline"], quote=False)}</h4>\n{text}{link}\n</div>\n</article>'
+        )
+    return '<div class="section-card">\n' + "\n".join(out) + '\n</div>'
+
+
 def team_grid(members):
     if not members:
         return '<p>Team roster coming soon.</p>'
@@ -158,16 +223,11 @@ def team_grid(members):
         photo = f'<img src="assets/img/{m["photo"]}" class="team-photo" alt="{m["name"]}" loading="lazy">'
         head = (f'{photo}<h4 class="team-name">{m["name"]}</h4>'
                 f'<p class="team-info">{m["title"]}</p>')
-        if m["match"]:
-            # whole card links to the member page; no nested <a> icon links here
-            cards.append(f'<a class="team-card" href="member-{m["slug"]}.html">{head}</a>')
-        else:
-            links = member_links_html(m)
-            links_html = f'<div class="team-links">{links}</div>' if links else ""
-            cards.append(f'<div class="team-card">{head}{links_html}</div>')
-    pi_photo = f'<img src="assets/img/{pi["photo"]}" class="pi-photo" alt="{pi["name"]}" loading="lazy">'
-    pi_name = (f'<a href="member-{pi["slug"]}.html" class="pi-name-link">{pi["name"]}</a>'
-               if pi["match"] else pi["name"])
+        # whole card links to the member page; no nested <a> icon links here
+        cards.append(f'<a class="team-card" href="member-{m["slug"]}.html">{head}</a>')
+    pi_photo = (f'<a class="pi-photo-link" href="member-{pi["slug"]}.html" aria-label="{pi["name"]}: open profile">'
+                f'<img src="assets/img/{pi["photo"]}" class="pi-photo" alt="{pi["name"]}" loading="lazy"></a>')
+    pi_name = f'<a href="member-{pi["slug"]}.html" class="pi-name-link">{pi["name"]}</a>'
     pi_card = (
         '<div class="section-card">\n<div class="pi-card">\n'
         f'{pi_photo}\n<div>\n<h3 class="pi-name">{pi_name}</h3>\n'
@@ -182,17 +242,39 @@ def alumni_box(alumni):
         return ""
     def name_cell(a):
         if a.get("link"):
-            return f'<a href="{a["link"]}" target="_blank" rel="noopener">{a["name"]}</a>'
-        return a["name"]
-    rows = "\n".join(
-        f'<tr><td>{name_cell(a)}</td><td>{a["years"]}</td><td>{a["position"]}</td></tr>'
-        for a in alumni
-    )
+            nm = f'<a href="{a["link"]}" target="_blank" rel="noopener">{a["name"]}</a>'
+        else:
+            nm = a["name"]
+        if a.get("role"):
+            nm += f'<br><span class="alumni-role">{a["role"]}</span>'
+        return nm
+    groups = {}
+    for a in alumni:
+        groups.setdefault(a.get("group", ""), []).append(a)
+    parts = []
+    for g, items in groups.items():
+        rows = "\n".join(
+            f'<tr><td>{name_cell(a)}</td><td>{a["years"]}</td><td>{a["position"]}</td></tr>'
+            for a in items
+        )
+        star = any(a["name"].endswith("*") for a in items)
+        tag = ' <span class="alumni-note">(* = MSTP, MD/PhD trainee)</span>' if star else ""
+        table = (
+            '<table class="alumni-table">\n'
+            '<thead><tr><th>Name</th><th>Years</th><th>Current position</th></tr></thead>\n'
+            f'<tbody>\n{rows}\n</tbody>\n</table>'
+        )
+        if g:  # collapsible section, open by default
+            parts.append(
+                '<details class="alumni-section" open>\n'
+                f'<summary class="alumni-group">{g}{tag} <span class="alumni-count">({len(items)})</span></summary>\n'
+                f'{table}\n</details>'
+            )
+        else:
+            parts.append(table)
     return (
         '<div class="section-card">\n<h3 style="margin-top: 0;">Lab Alumni</h3>\n'
-        '<table class="alumni-table">\n'
-        '<thead><tr><th>Name</th><th>Years</th><th>Current position</th></tr></thead>\n'
-        f'<tbody>\n{rows}\n</tbody>\n</table>\n</div>'
+        + "\n".join(parts) + '\n</div>'
     )
 
 
@@ -349,43 +431,47 @@ def build_search_index(pages_meta):
 
 
 # ---------------------------------------------------------------- favicon -----
-# the browser tab shows the navbar brand mark: off-white initials on the accent
-# tile, the same in both color schemes (a tab icon can't track the theme toggle).
-FAVICON_FG = "#f9fafb"
+def favicon_dots(color):
+    """Tab icon: the three red circles at the far left of the Ley Lab logo (two
+    filled CpG dots and a ring with a dot inside). Geometry is from the slide
+    master's logo group (EMU units), scaled to fill a 64x64 icon."""
+    x0, y0, w, h = 411480, 6563106, 160020, 205740     # bounding box of the three
+    k = 56 / h
+    tx, ty = (64 - w * k) / 2, 4
 
-
-def brand_initials(site):
-    words = [w for w in re.split(r"\s+", site["short_name"]) if w]
-    if len(words) >= 2:
-        return (words[0][0] + words[-1][0]).upper()
-    parts = re.findall(r"[A-Za-z]", site["short_name"])
-    return (parts[0] + (parts[1] if len(parts) > 1 else "")).upper() if parts else "CM"
+    def c(x, y, d):
+        r = d / 2
+        return f'cx="{(x + r - x0) * k + tx:.2f}" cy="{(y + r - y0) * k + ty:.2f}" r="{r * k:.2f}"'
+    sw = f"{9525 * k:.2f}"
+    return (
+        f'<circle {c(411480, 6631686, 68580)} fill="{color}"/>'
+        f'<circle {c(502920, 6563106, 68580)} fill="{color}"/>'
+        f'<circle {c(502920, 6700266, 68580)} fill="none" stroke="{color}" stroke-width="{sw}"/>'
+        f'<circle {c(521437, 6718783, 31547)} fill="{color}"/>'
+    )
 
 
 def write_favicon(site):
-    """Standalone favicon.svg for the browser tab: the navbar brand mark —
-    off-white initials on the accent tile — identical in light and dark."""
-    initials = brand_initials(site)
+    """Standalone favicon.svg for the browser tab: the three red circles from the
+    logo, on a transparent background so it works in light and dark tab bars."""
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        f'<rect width="64" height="64" rx="14" fill="{site["accent"]}"/>'
-        '<text x="32" y="44" font-family="Georgia,serif" font-size="28" '
-        f'font-weight="700" text-anchor="middle" fill="{FAVICON_FG}">{initials}</text></svg>'
+        f'{favicon_dots(site["accent"])}</svg>'
     )
     (OUT / "favicon.svg").write_text(svg)
 
 
 def brand_icon_svg(site):
-    """Inline SVG for the navbar brand. Uses CSS custom properties so it tracks
-    the live data-bs-theme toggle, not just the OS setting."""
-    initials = brand_initials(site)
-    return (
-        '<svg class="brand-icon" width="24" height="24" viewBox="0 0 64 64" '
-        'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-        '<rect width="64" height="64" rx="14" fill="var(--accent)"/>'
-        '<text x="32" y="44" font-family="Georgia,serif" font-size="28" font-weight="700" '
-        f'text-anchor="middle" fill="var(--bg-primary)">{initials}</text></svg>'
-    )
+    """Inline SVG for the navbar brand: the Ley Lab fish-plot logo, converted from
+    the slide theme (src/partials/brand_mark.svg). Inline so it can use the
+    --logo-red / --logo-navy custom properties and follow the light/dark toggle."""
+    return (SRC / "partials" / "brand_mark.svg").read_text()
+
+
+def footer_mark_svg(site):
+    """The large, very faint fish-plot graphic from the slide master (converted to
+    src/partials/footer_shadow.svg), shown in the footer's bottom-right corner."""
+    return (SRC / "partials" / "footer_shadow.svg").read_text()
 
 
 # ---------------------------------------------------------------- main --------
@@ -468,6 +554,7 @@ def main():
         "asset_v": asset_v,
         "_inc": {
             "navlinks": "",  # placeholder, set per page
+            "footer_mark": footer_mark_svg(site),
             "brand_icon": brand_icon_svg(site),
             "profile_links": profile_links(site),
             "publications": publications_block(pubs, citations),
@@ -475,6 +562,7 @@ def main():
             "recent_publications": recent_publications(pubs, limit=5),
             "team_grid": team_grid(members),
             "alumni_box": alumni_box(alumni),
+            "news_feed": news_feed(load_news(SRC / "data" / "news.txt")),
         },
     }
 
@@ -547,19 +635,21 @@ def main():
     member_tmpl = (SRC / "partials" / "member.html").read_text()
     n_members = 0
     for m in members:
-        if not m["match"]:
-            continue
         needle = m["match"].lower()
         mine = [e for e in pubs["entries"]
-                if e.get("kind", "publication") in ("publication", "abstract")
+                if needle and e.get("kind", "publication") in ("publication", "abstract")
                 and needle in e.get("authors_plain", "").lower()]
         page_file = f'member-{m["slug"]}.html'
         ctx = dict(base_ctx)
         ctx["_inc"] = dict(base_ctx["_inc"])
         ctx["_inc"]["navlinks"] = nav_links(site, "team")
-        ctx["member_publications"] = (
-            pub_list_grouped(mine, cites) if mine
-            else '<p class="pub-empty">No publications found under this name yet.</p>')
+        pubs_body = (pub_list_grouped(mine, cites) if mine
+                     else '<p class="pub-empty">No publications found under this name yet.</p>')
+        ctx["member_pubs_card"] = (
+            '<div class="section-card">\n<h3 style="margin-top: 0;">Publications</h3>\n'
+            '<p class="member-note">Automatically compiled from the lab\'s publication list by '
+            'matching author name; may be incomplete or include name collisions.</p>\n'
+            f'{pubs_body}\n</div>' if m["match"] else "")
         ctx["member_name"] = m["name"]
         ctx["member_title"] = m["title"]
         ctx["member_photo"] = m["photo"]

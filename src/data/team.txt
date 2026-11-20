@@ -13,47 +13,101 @@
 #   The FIRST member line is rendered as the PI (large card at the top).
 #
 # ALUMNI block (after the === ALUMNI === marker):
-#   name | years | current position | link
+#   name | years | current position | link | role
+#     - role: optional lab title (e.g. Tech), shown in small print under the name.
+#   Group headings: a line "== Heading ==" starts a new alumni table; people
+#   below it belong to that group (shown in file order).
 #     - years / current position: optional; leave blank to omit.
 #     - link: optional URL; when present the name links to it.
 #
 # ---------------------------------------------------------------------------
 
 Timothy J. Ley, MD | Principal Investigator | tim-ley.jpg | Ley TJ | | https://scholar.google.com/citations?hl=en&user=b9C-eUQAAAAJ | |
-Rachel Baits | Graduate Student | photo.jpg | | | | |
-Michael Bern, MD | Clinical Fellow | photo.jpg | Bern M | | | |
-David Bernal | | photo.jpg | | | | |
-Rebecca Cunningham, MD, PhD | Fellow | photo.jpg | | | | | https://hemeoncfellowship.wustl.edu/people/rebecca-cunningham-md-phd/
-Dan George | Research Technician | photo.jpg | | | | |
-Nichole Helton | Research Technician | photo.jpg | Helton N | | | |
-Mike Kramer, MD, PhD | Clinical Fellow | mike-kramer.jpg | Kramer M | | | |
-PJ Kresloff | | photo.jpg | | | | |
-Chris Miller | Faculty | chris-miller.jpg | Miller CA | c.a.miller@wustl.edu | https://scholar.google.com/citations?user=0ryVFl8AAAAJ | chrisamiller | https://chrismiller.science
-Campbell Tucker-Hill | | photo.jpg | | | | |
+Rachel Baits | PhD Candidate | rachel-baits.jpg |  |  |  |  | 
+Michael Bern, MD, PhD | Instructor in Medicine | mike-bern.jpg | Bern M |  |  |  | 
+David Bernal | Research Technician | photo.jpg |  |  |  |  | 
+Rebecca Cunningham, MD, PhD | Hematology-Oncology Fellow | rebecca-cunningham.jpg |  |  |  |  | https://hemeoncfellowship.wustl.edu/people/rebecca-cunningham-md-phd/
+Dan George | Lab Manager | dan-george.jpg |  |  |  |  | 
+Nichole Helton, MS | Research Lab Supervisor | nichole-helton.jpg | Helton N |  |  |  | 
+Mike Kramer, MD, PhD | Instructor in Medicine | mike-kramer.jpg | Kramer M |  |  |  | 
+Chris Miller | Associate Professor | chris-miller.jpg | Miller CA | c.a.miller@wustl.edu | https://scholar.google.com/citations?user=0ryVFl8AAAAJ | chrisamiller | https://chrismiller.science
+Kevin Tam | Medical Student Researcher | photo.jpg | | | | |
+Campbell Tucker-Hill | Undergraduate Researcher | photo.jpg |  |  |  |  | 
 
 === ALUMNI ===
 
-Ryan Day, PhD | | Faculty at WUSTL | https://oncology.wustl.edu/people/ryan-b-day-md-phd/
-Casey Katerndahl, PhD | | Faculty at Indiana University School of Medicine | https://medicine.iu.edu/faculty-labs/katerndahl
-Haley Abel, PhD | |
-Julia Hickman | | 
-Yang Li, PhD | | |
-Kevin (Tiankai) Yin | | |
-Sai Mukund Ramakrishnan | | |
-Payton Redemer | | |
-Brady Maher | | |
-Alice Lo | | |
-David Chen | | |
-Amanda Smith | | |
-Allegra Petti | | |
-Leslie Sutton | | |
-Taylor LaValle | | |
-Mieke Hoock | | |
-Shamika Ketkar | | |
-Francesca Ferraro | | |
-David Spencer | | |
-Jeff Klco | | |
-Michelle Cai | | |
-Olivia R S Rogers | | |
-Keegan A Christensen | | |
-Stephanie N Richardson | | |
+== Postdoctoral Trainees ==
+David Bodine, PhD | 1984-1986 | Branch Chief, NHGRI, NIH
+Walter Gray | 1984-1987 | Private Practice
+Patricia Hohn | 1987-1989 | Retired
+Dan Link, MD | 1988-1992 | Professor, Washington University
+Ellie Scarpati | 1989-1990 | Senior Scientist, Applied Biosystems
+Steven Shapiro | 1990-1993 | Professor of Medicine and Scientific Officer, USC Medical Center
+Edwin Horwitz | 1992-1995 | Professor, Emory Medical School
+Timothy Graubert, MD | 1994-1998 | Professor, Harvard Medical School
+Richard Kaufman, MD | 1995-2000 | Professor, Washington University
+Christine Pham, MD | 1995-2000 | Professor, Washington University
+Peter Westervelt, MD, PhD | 1997-2001 | Professor, Washington University
+Rajesh Behl, MBBS | 1999-2001 | Member, Alta Bates Cancer Center
+Jessica Pollock | 1997-2001 | Retired
+Paula Revell | 2001-2004 | Assistant Professor, Baylor College of Medicine
+William Grossman | 2002-2004 | Therapeutic Area Lead, Oncology, Global Pharmaceutical R&D/Global Medical Affairs, AbbVie
+Matt Walter, MD | 2001-2005 | Professor of Medicine, Washington University
+Zhi Hong Lu, PhD | 1996-2006 | Assistant Professor of Radiation Oncology, Washington University
+Wenlin Yuan | 2003-2007 | Staff Scientist, Genentech
+Geoffrey Uy, MD | 2005-2007 | Professor, Washington University
+Todd Fehniger, MD, PhD | 2005-2008 | Professor, Washington University
+Xuezhi Dai | 2006-2008 | Staff Scientist, University of Washington
+Xuefang Cao, MD, MS, PhD | 2004-2008 | Assistant Professor, University of Maryland
+Jacqueline Payton, MD, PhD | 2005-2009 | Associate Professor, Washington University
+John Welch, MD, PhD | 2007-2010 | Associate Professor, Washington University
+Lukas Wartman, MD | 2008-2013 | Assistant Professor, Washington University
+Jeffrey Klco, MD, PhD | 2010-2014 | Associate Member, St. Jude Research Hospital
+Angela Verdoni, PhD | 2010-2016 | Scientific Director, Vitalant
+David Spencer, MD, PhD | 2011-2016 | Associate Professor, Washington University
+Matt Christopher, MD, PhD | 2014-2018 | Assistant Professor, Washington University
+David Chen | 2015-2021 | Assistant Professor, Washington University
+Francesca Ferraro, MD, PhD | 2017-2021 | Assistant Professor, Washington University
+Amanda Smith | 2016-2022 | Senior Scientist, Incyte Corporation
+Casey Katerndahl, PhD | 2016-2024 | Assistant Professor, Indiana University School of Medicine | https://medicine.iu.edu/faculty-labs/katerndahl
+Ryan Day, MD, PhD | 2019-2025 | Assistant Professor, Washington University | https://oncology.wustl.edu/people/ryan-b-day-md-phd/
+
+== PhD Trainees ==
+Anne Moon, MD, PhD* | 1987-1991 | Senior Scientist, Weis Center, Geisinger Clinic
+Robin Hanson, MD, PhD* | 1988-1991 | Staff Physician, Mercy Medical Center
+Michael Ulrich, PhD | | Special Advisor for Global Programs, NYU
+Jon Heusel, MD, PhD* | 1989-1994 | Emeritus Professor, Washington University
+Bruce Hug, PhD | 1992-1996 | VP, Bolt Biotherapeutics
+Jay Grisolano, PhD | 1991-1997 | Director, Kantar Health
+Deb MacIvor, PhD | 1993-1997 | Product Manager, EMD Millipore Corporation
+Sujan Shresta, PhD | 1993-1999 | Professor, La Jolla Institute of Allergy & Immunology
+Dori Thomas, PhD | 1996-2001 | CEO, Synthesis Therapeutics
+Hilary Johnson, MD, PhD* | 1997-2002 | Practice, University of Iowa
+Andrew Lane, MD, PhD* | 2000-2004 | Professor, Dana-Farber Cancer Institute
+Andy Bredemeyer, PhD | 2001-2006 | Lead Bioinformatician, PierianDx
+Sheng Cai, MD, PhD* | 2004-2009 | Instructor, Memorial Sloan Kettering
+Nicole Grieselhuber, MD, PhD* | | Assistant Professor of Medicine, Ohio State
+Margaret Young, MD, PhD* | 2007-2011 | Assistant Professor of Pediatrics, Washington University
+Cheng Li, PhD | 2008-2014 | VP, Spotlight Therapeutics
+Christopher Cole, MD, PhD* | 2010-2014 | Medical Director, Palleon Pharmaceuticals
+David Russler-Germain, MD, PhD* | 2011-2015 | Assistant Professor of Medicine, Washington University
+Shamika Ketkar, MS, PhD | 2013-2018 | Staff Scientist, Baylor University
+Yang Li, PhD | 2016-2023 | Staff Scientist, Washington University
+Kevin (Tiankai) Yin* | 2023-2026 | Medical Student, Washington University (MSTP)
+
+== Master's Trainees ==
+Bruce Hug | 1991-1992 | VP, Bolt Therapeutics
+Mackenzie Ford | 2004-2005 | Director, Global Clinical Development, Merck
+Ian Ferguson | 2017-2018 | Dermatology Resident, Washington University
+
+== Staff ==
+Sai Mukund Ramakrishnan | -2026 | | | Bioinformatician
+Leslie Sutton | | PhD Candidate, Washington University | | Tech
+Stephanie Richardson | | Clinical Coordinator, Washington University | | Tech
+Haley Abel, PhD | | Assistant Professor, Washington University | | Assistant Professor
+
+== Medical Student Researchers ==
+Phillip Horwitz, MD | 1995 |
+
+== Undergraduate Researchers and Post-Baccs ==
+Nicole Dallas | 2024-2026 | PhD Student, Washington University

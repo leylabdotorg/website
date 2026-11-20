@@ -823,6 +823,8 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
   color: var(--text-secondary);
 }
 .alumni-table tr:last-child td { border-bottom: none; }
+.alumni-table a { color: var(--logo-navy); font-weight: 500; }
+.alumni-table a:hover { color: var(--accent-hover); }
 .alumni-role { font-size: 0.75rem; color: var(--text-muted); }
 .alumni-note { font-size: 0.8125rem; font-weight: 400; color: var(--text-muted); }
 .alumni-section { margin-top: var(--space-6); }

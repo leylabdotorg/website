@@ -282,10 +282,11 @@ SENIORITY = [  # (rank, title keywords); first match wins, lower rank = more sen
     (0, ("professor",)),
     (1, ("instructor",)),
     (2, ("fellow", "postdoc")),
-    (3, ("phd candidate", "phd student")),
-    (4, ("manager", "supervisor", "technician", "coordinator")),
-    (5, ("medical student",)),
-    (6, ("undergraduate",)),
+    (3, ("manager", "supervisor")),
+    (4, ("phd candidate", "phd student")),
+    (5, ("technician", "coordinator")),
+    (6, ("medical student",)),
+    (7, ("undergraduate",)),
 ]
 
 
@@ -368,6 +369,8 @@ def alumni_box(alumni):
             parts.append(table)
     return (
         '<div class="section-card">\n<h3 style="margin-top: 0;">Lab Alumni</h3>\n'
+        '<p class="alumni-contact">Missing from this list, or want to update your information? '
+        'Please contact <a href="member-rachel-baits.html">Rachel Baits</a>.</p>\n'
         + "\n".join(parts) + '\n</div>'
     )
 

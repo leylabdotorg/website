@@ -843,6 +843,7 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 .alumni-table a { color: var(--logo-navy); font-weight: 500; }
 .alumni-table a:hover { color: var(--accent-hover); }
 .alumni-role { font-size: 0.75rem; color: var(--text-muted); }
+.alumni-contact { font-size: 0.8125rem; color: var(--text-muted); max-width: none; margin: calc(-1 * var(--space-2)) 0 var(--space-4); }
 .alumni-note { font-size: 0.8125rem; font-weight: 400; color: var(--text-muted); }
 .alumni-section { margin-top: var(--space-6); }
 .alumni-group { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; list-style: none; margin: 0 0 var(--space-2); font-family: Cambria, Caladea, Georgia, serif; font-weight: 700; font-size: 1rem; color: var(--text-primary); user-select: none; }

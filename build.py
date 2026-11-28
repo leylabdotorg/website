@@ -113,14 +113,15 @@ def load_team(path):
             continue
         parts = [p.strip() for p in line.split("|")]
         if section == "members":
-            parts += [""] * (8 - len(parts))
-            name, title, photo, match, email, scholar, github, website = parts[:8]
+            parts += [""] * (11 - len(parts))
+            name, title, photo, match, email, scholar, github, website, orcid, bluesky, cv = parts[:11]
             if not name:
                 continue
             members.append({
                 "name": name, "title": title, "photo": photo or "photo.jpg",
                 "match": match, "email": email, "scholar": scholar,
                 "github": github, "website": website,
+                "orcid": orcid, "bluesky": bluesky, "cv": cv,
                 "slug": slugify(name), "is_pi": not members,
             })
         else:
@@ -130,27 +131,53 @@ def load_team(path):
                 alumni.append({"name": name, "years": years,
                                "position": position, "link": link,
                                "role": role, "group": group})
-    return members, alumni
+    return members, sort_alumni(alumni)
 
 
-def _icon_link(href, title, icon, mailto=False):
+def sort_alumni(alumni):
+    """Within each group: most recent years first (by end year, then start year).
+    People with no years go last, in file order. Groups keep their file order."""
+    def key(a):
+        ys = [int(y) for y in re.findall(r"\d{4}", a["years"])]
+        return (0, -ys[-1], -ys[0]) if ys else (1, 0, 0)
+    order = list(dict.fromkeys(a["group"] for a in alumni))
+    return sorted(alumni, key=lambda a: (order.index(a["group"]),) + key(a))
+
+
+def _icon_link(href, title, icon, mailto=False, label=None):
     if not href:
         return ""
     if not mailto and not href.startswith(("http://", "https://", "mailto:")):
         return ""
+    label_html = f'<span class="icon-link-text">{_html.escape(label, quote=False)}</span>' if label else ""
     ext = "" if href.startswith("mailto:") else ' target="_blank" rel="noopener"'
     return (f'<a href="{href}" class="icon-link" title="{title}" aria-label="{title}"{ext}>'
-            f'<i class="{icon}"></i></a>')
+            f'<i class="{icon}"></i>{label_html}</a>')
 
 
-def member_links_html(m):
+def member_links_html(m, labeled=False, bio_href=None):
+    def lab(text):
+        return text if labeled else None
+    def short(url):
+        return re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+    gh = (f'https://github.com/{m["github"]}' if m["github"] and "/" not in m["github"]
+          else m["github"])
     out = [
-        _icon_link(f'mailto:{m["email"]}' if m["email"] else "", "Email", "fa-solid fa-envelope", mailto=True),
-        _icon_link(m["scholar"], "Google Scholar", "ai ai-google-scholar"),
-        _icon_link(f'https://github.com/{m["github"]}' if m["github"] and "/" not in m["github"]
-                   else m["github"], "GitHub", "fa-brands fa-github"),
-        _icon_link(m["website"], "Website", "fa-solid fa-house"),
+        _icon_link(f'mailto:{m["email"]}' if m["email"] else "", "Email", "fa-solid fa-envelope",
+                   mailto=True, label=lab(m["email"])),
+        _icon_link(m["scholar"], "Google Scholar", "ai ai-google-scholar", label=lab("Google Scholar")),
+        _icon_link(gh, "GitHub", "fa-brands fa-github", label=lab(short(gh))),
+        _icon_link(m["orcid"], "ORCID", "ai ai-orcid", label=lab(short(m["orcid"]))),
+        _icon_link(m["bluesky"], "Bluesky", "fa-brands fa-bluesky",
+                   label=lab("@" + m["bluesky"].rstrip("/").rsplit("/", 1)[-1])),
+        _icon_link(m["website"], "Website", "fa-solid fa-house", label=lab(short(m["website"]))),
     ]
+    if m.get("cv"):
+        btn = (f'<a href="assets/files/{m["cv"]}" class="cv-btn" target="_blank" rel="noopener">'
+               '<i class="fa-solid fa-file-pdf"></i> CV</a>')
+        out.insert(0, btn) if labeled else out.append(btn)
+    if bio_href:
+        out.insert(0, f'<a href="{bio_href}" class="cv-btn"><i class="fa-solid fa-user"></i> Bio</a>')
     return "\n".join(x for x in out if x)
 
 
@@ -228,12 +255,55 @@ def news_feed(items):
     return nav + '<div class="section-card">\n' + "\n".join(blocks) + '\n</div>'
 
 
-def team_grid(members):
+def load_bios(path):
+    """src/data/bios.txt -> (bios, titles): name -> [paragraphs]."""
+    bios, titles = {}, {}
+    if path.exists():
+        for ln in path.read_text().splitlines():
+            if not ln.strip() or ln.lstrip().startswith("#") or "|" not in ln:
+                continue
+            k, v = ln.split("|", 1)
+            k, dest = k.strip(), bios
+            if k.lower().startswith("titles:"):
+                k, dest = k[7:].strip(), titles
+            dest[k] = [x.strip() for x in v.split(" || ") if x.strip()]
+    return bios, titles
+
+
+def bio_paras(paras):
+    return "\n".join(f'<p class="member-bio">{_html.escape(x, quote=False)}</p>' for x in paras)
+
+
+def title_lines(paras):
+    return "".join(f'<p class="member-affil">{_html.escape(x, quote=False)}</p>' for x in paras)
+
+
+SENIORITY = [  # (rank, title keywords); first match wins, lower rank = more senior
+    (0, ("professor",)),
+    (1, ("instructor",)),
+    (2, ("fellow", "postdoc")),
+    (3, ("phd candidate", "phd student")),
+    (4, ("manager", "supervisor", "technician", "coordinator")),
+    (5, ("medical student",)),
+    (6, ("undergraduate",)),
+]
+
+
+def seniority_key(m):
+    """Team page order: by role seniority, then alphabetical by last name."""
+    t = m["title"].lower()
+    rank = next((r for r, kws in SENIORITY if any(k in t for k in kws)), len(SENIORITY))
+    parts = m["name"].split(",")[0].split()
+    return (rank, parts[-1].lower() if parts else "", m["name"].lower())
+
+
+def team_grid(members, bios=None, titles=None):
+    bios, titles = bios or {}, titles or {}
     if not members:
         return '<p>Team roster coming soon.</p>'
     pi = members[0]
     cards = []
-    for m in members[1:]:
+    for m in sorted(members[1:], key=seniority_key):
         photo = f'<img src="assets/img/{m["photo"]}?v={img_v(m["photo"])}" class="team-photo" alt="{m["name"]}" loading="lazy">'
         head = (f'{photo}<h4 class="team-name">{m["name"]}</h4>'
                 f'<p class="team-info">{m["title"]}</p>')
@@ -246,7 +316,9 @@ def team_grid(members):
         '<div class="section-card">\n<div class="pi-card">\n'
         f'{pi_photo}\n<div>\n<h3 class="pi-name">{pi_name}</h3>\n'
         f'<p style="font-style: italic; color: var(--text-secondary);">{pi["title"]}</p>\n'
-        f'<div class="pi-links">{member_links_html(pi)}</div>\n</div>\n</div>\n</div>'
+        f'{title_lines(titles.get(pi["name"], []))}'
+        f'<div class="pi-links labeled">{member_links_html({**pi, "website": ""}, labeled=True, bio_href=f'member-{pi["slug"]}.html' if pi["name"] in bios else None)}</div>\n</div>\n</div>\n'
+        + '</div>'
     )
     return f'{pi_card}\n<div class="team-grid">\n' + "\n".join(cards) + '\n</div>'
 
@@ -390,6 +462,23 @@ def pub_list_grouped(entries, cites):
             out.append(f'<h3 class="pub-year" data-year="{cur_year}">{cur_year or "In press"}</h3>')
         out.append(render_pub(e, cites))
     return "\n".join(out)
+
+
+def member_pub_controls(entries):
+    """Search box + year selector, only for people with more than 10 publications."""
+    if len(entries) <= 10:
+        return ""
+    years = sorted({e["year"] for e in entries if e.get("year")}, reverse=True)
+    opts = '<option value="">All years</option>' + "".join(
+        f'<option value="{y}">{y}</option>' for y in years)
+    if any(not e.get("year") for e in entries):
+        opts += '<option value="none">In press</option>'
+    return (
+        '<div class="member-pub-controls" data-member-pub-controls>\n'
+        '<input type="text" class="pub-search" placeholder="Search these publications by title, author, or journal…" '
+        'aria-label="Search publications">\n'
+        f'<select class="pub-year-select" aria-label="Filter by year">{opts}</select>\n</div>\n'
+        '<p class="pub-count" data-member-pub-count></p>\n')
 
 
 KIND_LABELS = [("publication", "Publications"), ("abstract", "Abstracts"), ("other", "Other")]
@@ -582,7 +671,7 @@ def main():
             "publications": publications_block(pubs, citations),
             "pub_stats": pub_stats(pubs, citations),
             "recent_publications": recent_publications(pubs, limit=5),
-            "team_grid": team_grid(members),
+            "team_grid": team_grid(members, *load_bios(SRC / "data" / "bios.txt")),
             "alumni_box": alumni_box(alumni),
             "news_feed": news_feed(load_news(SRC / "data" / "news.txt")),
         },
@@ -656,6 +745,7 @@ def main():
     cites = (citations or {}).get("by_id", {})
     member_tmpl = (SRC / "partials" / "member.html").read_text()
     n_members = 0
+    bios, titles = load_bios(SRC / "data" / "bios.txt")
     for m in members:
         needle = m["match"].lower()
         mine = [e for e in pubs["entries"]
@@ -671,11 +761,16 @@ def main():
             '<div class="section-card">\n<h3 style="margin-top: 0;">Publications</h3>\n'
             '<p class="member-note">Automatically compiled from the lab\'s publication list by '
             'matching author name; may be incomplete or include name collisions.</p>\n'
-            f'{pubs_body}\n</div>' if m["match"] else "")
+            f'{member_pub_controls(mine)}<div data-member-pub-list>\n{pubs_body}\n</div>\n</div>'
+            if m["match"] else "")
+        ctx["member_bio"] = (
+            f'<div class="section-card">\n<h3 style="margin-top: 0;">About</h3>\n'
+            f'{bio_paras(bios[m["name"]])}\n</div>' if m["name"] in bios else "")
+        ctx["member_affil"] = title_lines(titles.get(m["name"], []))
         ctx["member_name"] = m["name"]
         ctx["member_title"] = m["title"]
         ctx["member_photo"] = f'{m["photo"]}?v={img_v(m["photo"])}'
-        ctx["member_links"] = member_links_html(m)
+        ctx["member_links"] = member_links_html(m, labeled=True)
         ctx["page_file"] = page_file
         ctx["page_title"] = m["name"]
         ctx["page_desc"] = f'{m["name"]} — {m["title"]}, {site["name"]}.'

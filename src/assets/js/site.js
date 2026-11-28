@@ -63,6 +63,50 @@
     if (target) target.classList.toggle('show');
   });
 
+  // ----- Member page publication filter (search + year) -----
+  (function () {
+    var bar = document.querySelector('[data-member-pub-controls]');
+    var list = document.querySelector('[data-member-pub-list]');
+    if (!bar || !list) return;
+    var input = bar.querySelector('input');
+    var select = bar.querySelector('select');
+    var counter = document.querySelector('[data-member-pub-count]');
+    function apply() {
+      var q = input.value.toLowerCase().trim();
+      var yr = select.value;
+      var entries = list.querySelectorAll('.pub-entry');
+      var shown = 0;
+      var year = null;
+      // entries follow their year header; track the current header's year
+      Array.prototype.forEach.call(list.children, function (el) {
+        if (el.classList.contains('pub-year')) {
+          year = el.getAttribute('data-year') || 'none';
+          return;
+        }
+        if (!el.classList.contains('pub-entry')) return;
+        var hit = (!yr || yr === year) && (!q || el.textContent.toLowerCase().indexOf(q) !== -1);
+        el.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      list.querySelectorAll('.pub-year').forEach(function (h) {
+        var any = false, el = h.nextElementSibling;
+        while (el && !el.classList.contains('pub-year')) {
+          if (el.classList.contains('pub-entry') && el.style.display !== 'none') { any = true; break; }
+          el = el.nextElementSibling;
+        }
+        h.style.display = any ? '' : 'none';
+      });
+      if (counter) {
+        counter.textContent = (q || yr)
+          ? shown + ' of ' + entries.length + ' shown'
+          : entries.length + ' publications';
+      }
+    }
+    input.addEventListener('input', apply);
+    select.addEventListener('change', apply);
+    apply();
+  })();
+
   // ----- Publication filter (type toggles + text search) -----
   var searchInput = document.getElementById('pubSearch');
   var kindToggles = document.querySelectorAll('.pub-kind-toggle');

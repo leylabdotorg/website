@@ -4,7 +4,7 @@
 # Blank lines and lines starting with # are ignored.
 #
 # MEMBERS block (before the === ALUMNI === marker):
-#   name | title | photo | match | email | scholar | github | website | orcid | bluesky | cv
+#   name | title | photo | match | email | scholar | github | website | orcid | bluesky | cv | linkedin
 #     - cv: filename in src/assets/files/ (shows a CV button)
 #     - photo:  filename in src/assets/img/  (use photo.jpg as a placeholder)
 #     - match:  PubMed author form, e.g. "Miller CA".  Used to build that person's
@@ -24,13 +24,13 @@
 # ---------------------------------------------------------------------------
 
 Timothy J. Ley, MD | Principal Investigator | tim-ley.jpg | Ley TJ | | https://scholar.google.com/citations?hl=en&user=b9C-eUQAAAAJ | | https://oncology.wustl.edu/people/timothy-j-ley-md/ | https://orcid.org/0000-0002-9913-0520 | | tim-ley-cv.pdf
-Rachel Baits | PhD Candidate | rachel-baits.jpg |  |  |  |  | 
+Rachel Baits | PhD Candidate | rachel-baits.jpg |  | baits@wustl.edu | https://scholar.google.com/citations?user=HAHHC-sAAAAJ&hl=en |  |  |  |  |  | https://www.linkedin.com/in/rachelbaits/
 Michael Bern, MD, PhD | Instructor in Medicine | mike-bern.jpg | Bern M |  |  |  | 
 David Bernal | Research Technician | photo.jpg |  |  |  |  | 
 Rebecca Cunningham, MD, PhD | Hematology-Oncology Fellow | rebecca-cunningham.jpg |  |  |  |  |
 Dan George | Lab Manager | dan-george.jpg |  |  |  |  | 
-Nichole Helton, MS | Research Lab Supervisor | nichole-helton.jpg | Helton N |  |  |  | 
-Mike Kramer, MD, PhD | Instructor in Medicine | mike-kramer.jpg | Kramer M |  |  |  | 
+Nichole Helton, MS | Research Lab Supervisor | nichole-helton.jpg | Helton N |  |  |  |  |  |  |  | https://www.linkedin.com/in/nichole-helton-ab8a91345/
+Michael Kramer, MD, PhD | Instructor in Medicine | mike-kramer.jpg | Kramer M |  |  |  | 
 Chris Miller, PhD | Associate Professor | chris-miller.jpg | Miller CA | c.a.miller@wustl.edu | https://scholar.google.com/citations?user=0ryVFl8AAAAJ | chrisamiller | https://chrismiller.science/ | https://orcid.org/0000-0003-4266-6700 | https://bsky.app/profile/chrismiller.science
 Kevin Tam | Medical Student Researcher | photo.jpg | | | | |
 Campbell Tucker-Hill | Undergraduate Researcher | photo.jpg |  |  |  |  | 
@@ -105,9 +105,3 @@ Alice Lo, MS | 2023-2026 | Career Development activities
 Bruce Hug, MD, PhD | 1991-1992 | Principal Consultant/Owner, BAHug Clinical Development Consulting, LLC | https://www.linkedin.com/in/bruce-hug-69204213/
 Mackenzie Ford, MD | 2004-2005 | Senior Medical Director, Global Clinical Development, Merck | https://www.linkedin.com/in/mfordmd/
 Ian Ferguson, MD | 2017-2018 | Dermatologist, Frontier Dermatology | https://www.frontierdermatology.com/provider/ian-m-ferguson-md-faad/
-
-== Staff ==
-Sai Mukund Ramakrishnan, MS | -2026 | Bioinformatics Scientist, Washington University | https://www.linkedin.com/in/saimukund/ | Bioinformatician
-Leslie Sutton | | PhD Candidate, Washington University | https://www.linkedin.com/in/leslie-sutton-5b66351b0/ | Research Technician
-Stephanie Richardson | | Medical Student, Case Western Reserve University | https://www.linkedin.com/in/stephanie-richardson-md/ | Research Technician
-Nicole Dallas | 2024-2026 | PhD Student, Washington University | https://www.linkedin.com/in/ndallas/ | Kornfeld Postbaccalaureate Researcher

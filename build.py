@@ -113,15 +113,15 @@ def load_team(path):
             continue
         parts = [p.strip() for p in line.split("|")]
         if section == "members":
-            parts += [""] * (11 - len(parts))
-            name, title, photo, match, email, scholar, github, website, orcid, bluesky, cv = parts[:11]
+            parts += [""] * (12 - len(parts))
+            name, title, photo, match, email, scholar, github, website, orcid, bluesky, cv, linkedin = parts[:12]
             if not name:
                 continue
             members.append({
                 "name": name, "title": title, "photo": photo or "photo.jpg",
                 "match": match, "email": email, "scholar": scholar,
                 "github": github, "website": website,
-                "orcid": orcid, "bluesky": bluesky, "cv": cv,
+                "orcid": orcid, "bluesky": bluesky, "cv": cv, "linkedin": linkedin,
                 "slug": slugify(name), "is_pi": not members,
             })
         else:
@@ -167,6 +167,7 @@ def member_links_html(m, labeled=False, bio_href=None):
                    mailto=True, label=lab(m["email"])),
         _icon_link(m["scholar"], "Google Scholar", "ai ai-google-scholar", label=lab("Google Scholar")),
         _icon_link(gh, "GitHub", "fa-brands fa-github", label=lab(short(gh))),
+        _icon_link(m["linkedin"], "LinkedIn", "fa-brands fa-linkedin", label=lab("LinkedIn")),
         _icon_link(m["orcid"], "ORCID", "ai ai-orcid", label=lab(short(m["orcid"]))),
         _icon_link(m["bluesky"], "Bluesky", "fa-brands fa-bluesky",
                    label=lab("@" + m["bluesky"].rstrip("/").rsplit("/", 1)[-1])),

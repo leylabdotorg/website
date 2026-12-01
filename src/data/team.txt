@@ -30,9 +30,8 @@ David Bernal | Research Technician | photo.jpg |  |  |  |  |
 Rebecca Cunningham, MD, PhD | Hematology-Oncology Fellow | rebecca-cunningham.jpg |  |  |  |  |
 Dan George | Lab Manager | dan-george.jpg |  |  |  |  | 
 Nichole Helton, MS | Research Lab Supervisor | nichole-helton.jpg | Helton N |  |  |  |  |  |  |  | https://www.linkedin.com/in/nichole-helton-ab8a91345/
-Michael Kramer, MD, PhD | Instructor in Medicine | mike-kramer.jpg | Kramer M |  |  |  | 
 Chris Miller, PhD | Associate Professor | chris-miller.jpg | Miller CA | c.a.miller@wustl.edu | https://scholar.google.com/citations?user=0ryVFl8AAAAJ | chrisamiller | https://chrismiller.science/ | https://orcid.org/0000-0003-4266-6700 | https://bsky.app/profile/chrismiller.science
-Kevin Tam | Medical Student Researcher | photo.jpg | | | | |
+Kevin Tam | Medical Student Researcher | kevin-tam.jpg | | | | |
 Campbell Tucker-Hill | Undergraduate Researcher | photo.jpg |  |  |  |  | 
 
 === ALUMNI ===
@@ -76,6 +75,7 @@ Francesca Ferraro, MD, PhD | 2015-2021 | Assistant Professor, Washington Univers
 Amanda Smith, PhD | 2016-2022 | Associate Director, Incyte Corporation | https://www.linkedin.com/in/amanda-smith-33a889160/
 Casey Katerndahl, PhD | 2016-2024 | Assistant Professor, Indiana University School of Medicine | https://medicine.iu.edu/faculty-labs/katerndahl
 Ryan Day, MD, PhD | 2019-2025 | Assistant Professor, Washington University | https://oncology.wustl.edu/people/ryan-b-day-md-phd/
+Michael Kramer, MD, PhD | 2020-2026 | Principal Investigator, Washington University
 
 == PhD Trainees ==
 Anne Moon, MD, PhD* | 1987-1991 | Senior Scientist, Weis Center, Geisinger Clinic

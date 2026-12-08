@@ -37,8 +37,8 @@ Campbell Tucker-Hill | Undergraduate Researcher | photo.jpg |  |  |  |  |
 === ALUMNI ===
 
 == Faculty ==
-Haley Abel, PhD | | Assistant Professor, Washington University | https://oncology.wustl.edu/people/haley-abel-phd/ | Assistant Professor
-Allegra Petti, PhD | | Assistant Professor, Harvard Medical School | https://pettilab.mgh.harvard.edu/ | Assistant Professor
+Haley Abel, PhD | 2020-2025 | Assistant Professor, Washington University | https://oncology.wustl.edu/people/haley-abel-phd/ | Assistant Professor
+Allegra Petti, PhD | 2016-2022 | Assistant Professor, Harvard Medical School | https://pettilab.mgh.harvard.edu/ | Assistant Professor
 
 == Postdoctoral Trainees ==
 David Bodine, PhD | 1984-1986 | Branch Chief, NHGRI, NIH
@@ -66,7 +66,7 @@ Xuefang Cao, MS, MD, PhD | 2004-2008 | Professor, University of Maryland | https
 Jacqueline Payton, MD, PhD | 2005-2009 | Associate Professor, Washington University | https://profiles.wustl.edu/en/persons/jacqueline-payton/
 John Welch, MD, PhD | 2007-2010 | CMO, A2 Biotherapeutics | https://www.linkedin.com/in/john-welch-4772641b1/
 Lukas Wartman, MD | 2008-2013 | Assistant Professor, Washington University | https://oncology.wustl.edu/people/lukas-d-wartman-md/
-Jeffrey Klco, MD, PhD | 2010-2014 | Associate Member, St. Jude Children's Research Hospital | https://www.stjude.org/research/labs/klco-lab.html
+Jeffrey Klco, MD, PhD | 2010-2014 | Member, St. Jude Children's Research Hospital | https://www.stjude.org/research/labs/klco-lab.html
 Angela Verdoni, PhD | 2010-2016 | Scientific Director, Vitalant | https://www.linkedin.com/in/angela-m-verdoni-phd-dabmgg-83094a149/
 David Spencer, MD, PhD | 2011-2016 | Associate Professor, Washington University | https://www.davidspencerlab.org/
 Matt Christopher, MD, PhD | 2014-2018 | Assistant Professor, Washington University | https://oncology.wustl.edu/people/matthew-j-christopher-md-phd/

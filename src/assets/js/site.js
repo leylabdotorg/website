@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  // Prefix back to the site root; pages in team/ set data-root="../" on <body>.
+  var ROOT = document.body.getAttribute('data-root') || '';
+
   // ----- Dark mode toggle -----
   var toggle = document.getElementById('darkModeToggle');
   var icon = document.getElementById('themeIcon');
@@ -260,7 +263,7 @@
 
   function loadSearchData(cb) {
     if (searchData) { cb(searchData); return; }
-    fetch('assets/search.json')
+    fetch(ROOT + 'assets/search.json')
       .then(function (r) { return r.json(); })
       .then(function (d) { searchData = d; cb(d); })
       .catch(function () {
@@ -285,7 +288,7 @@
       return;
     }
     searchResultsEl.innerHTML = matches.map(function (item) {
-      return '<a href="' + item.url + '" class="search-result-item">' +
+      return '<a href="' + ROOT + item.url + '" class="search-result-item">' +
         '<div class="search-result-title">' + esc(item.title) + '</div>' +
         '<div class="search-result-snippet">' + esc(item.content.substring(0, 150).trim()) + '&hellip;</div>' +
         '</a>';

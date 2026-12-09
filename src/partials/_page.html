@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 {{ include:head }}
-<body class="{{ body_class }}">
+<body class="{{ body_class }}" data-root="{{ root }}">
 {{ include:header }}
 <main class="site-container">
 {{ include:body }}
 </main>
 {{ include:footer }}
-<script src="assets/js/site.js?v={{ asset_v }}"></script>
+<script src="{{ root }}assets/js/site.js?v={{ asset_v }}"></script>
 </body>
 </html>

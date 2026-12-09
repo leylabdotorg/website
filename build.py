@@ -56,12 +56,12 @@ def render(text, ctx, depth=0):
 
 
 # ------------------------------------------------------------ computed bits ---
-def nav_links(site, active):
+def nav_links(site, active, root=""):
     out = []
     for item in site["nav"]:
         cls = "nav-link active" if item["id"] == active else "nav-link"
         out.append(
-            f'<li class="nav-item"><a class="{cls}" href="{item["file"]}">{item["label"]}</a></li>'
+            f'<li class="nav-item"><a class="{cls}" href="{root}{item["file"]}">{item["label"]}</a></li>'
         )
     return "\n".join(out)
 
@@ -155,7 +155,7 @@ def _icon_link(href, title, icon, mailto=False, label=None):
             f'<i class="{icon}"></i>{label_html}</a>')
 
 
-def member_links_html(m, labeled=False, bio_href=None):
+def member_links_html(m, labeled=False, bio_href=None, root=""):
     def lab(text):
         return text if labeled else None
     def short(url):
@@ -174,7 +174,7 @@ def member_links_html(m, labeled=False, bio_href=None):
         _icon_link(m["website"], "Website", "fa-solid fa-house", label=lab(short(m["website"]))),
     ]
     if m.get("cv"):
-        btn = (f'<a href="assets/files/{m["cv"]}" class="cv-btn" target="_blank" rel="noopener">'
+        btn = (f'<a href="{root}assets/files/{m["cv"]}" class="cv-btn" target="_blank" rel="noopener">'
                '<i class="fa-solid fa-file-pdf"></i> CV</a>')
         out.insert(0, btn) if labeled else out.append(btn)
     if bio_href:
@@ -272,7 +272,10 @@ def load_bios(path):
 
 
 def bio_paras(paras):
-    return "\n".join(f'<p class="member-bio">{_html.escape(x, quote=False)}</p>' for x in paras)
+    # *text* in bios.txt renders as italics (e.g. gene names: *DNMT3A*).
+    def fmt(x):
+        return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", _html.escape(x, quote=False))
+    return "\n".join(f'<p class="member-bio">{fmt(x)}</p>' for x in paras)
 
 
 def title_lines(paras):
@@ -310,16 +313,16 @@ def team_grid(members, bios=None, titles=None):
         head = (f'{photo}<h4 class="team-name">{m["name"]}</h4>'
                 f'<p class="team-info">{m["title"]}</p>')
         # whole card links to the member page; no nested <a> icon links here
-        cards.append(f'<a class="team-card" href="member-{m["slug"]}.html">{head}</a>')
-    pi_photo = (f'<a class="pi-photo-link" href="member-{pi["slug"]}.html" aria-label="{pi["name"]}: open profile">'
+        cards.append(f'<a class="team-card" href="team/{m["slug"]}.html">{head}</a>')
+    pi_photo = (f'<a class="pi-photo-link" href="team/{pi["slug"]}.html" aria-label="{pi["name"]}: open profile">'
                 f'<img src="assets/img/{pi["photo"]}?v={img_v(pi["photo"])}" class="pi-photo" alt="{pi["name"]}" loading="lazy"></a>')
-    pi_name = f'<a href="member-{pi["slug"]}.html" class="pi-name-link">{pi["name"]}</a>'
+    pi_name = f'<a href="team/{pi["slug"]}.html" class="pi-name-link">{pi["name"]}</a>'
     pi_card = (
         '<div class="section-card">\n<div class="pi-card">\n'
         f'{pi_photo}\n<div>\n<h3 class="pi-name">{pi_name}</h3>\n'
         f'<p style="font-style: italic; color: var(--text-secondary);">{pi["title"]}</p>\n'
         f'{title_lines(titles.get(pi["name"], []))}'
-        f'<div class="pi-links labeled">{member_links_html({**pi, "website": ""}, labeled=True, bio_href=f'member-{pi["slug"]}.html' if pi["name"] in bios else None)}</div>\n</div>\n</div>\n'
+        f'<div class="pi-links labeled">{member_links_html({**pi, "website": ""}, labeled=True, bio_href=f'team/{pi["slug"]}.html' if pi["name"] in bios else None)}</div>\n</div>\n</div>\n'
         + '</div>'
     )
     return f'{pi_card}\n<div class="team-grid">\n' + "\n".join(cards) + '\n</div>'
@@ -371,7 +374,7 @@ def alumni_box(alumni):
     return (
         '<div class="section-card">\n<h3 style="margin-top: 0;">Lab Alumni</h3>\n'
         '<p class="alumni-contact">Missing from this list, or want to update your information? '
-        'Please contact <a href="member-rachel-baits.html">Rachel Baits</a>.</p>\n'
+        'Please contact <a href="team/rachel-baits.html">Rachel Baits</a>.</p>\n'
         + "\n".join(parts) + '\n</div>'
     )
 
@@ -645,6 +648,7 @@ def main():
     jsonld_sameas = (', "sameAs": [' + ", ".join(f'"{u}"' for u in enabled_sameas) + "]") if enabled_sameas else ""
 
     base_ctx = {
+        "root": "",   # path prefix back to the site root ("../" for pages in team/)
         "name": site["name"],
         "short_name": site["short_name"],
         "title": site["title"],
@@ -749,16 +753,19 @@ def main():
     cites = (citations or {}).get("by_id", {})
     member_tmpl = (SRC / "partials" / "member.html").read_text()
     n_members = 0
+    (OUT / "team").mkdir(exist_ok=True)
     bios, titles = load_bios(SRC / "data" / "bios.txt")
     for m in members:
         needle = m["match"].lower()
         mine = [e for e in pubs["entries"]
                 if needle and e.get("kind", "publication") in ("publication", "abstract")
                 and needle in e.get("authors_plain", "").lower()]
-        page_file = f'member-{m["slug"]}.html'
+        page_file = f'team/{m["slug"]}.html'
+        ctx_root = "../"
         ctx = dict(base_ctx)
         ctx["_inc"] = dict(base_ctx["_inc"])
-        ctx["_inc"]["navlinks"] = nav_links(site, "team")
+        ctx["root"] = ctx_root
+        ctx["_inc"]["navlinks"] = nav_links(site, "team", ctx_root)
         pubs_body = (pub_list_grouped(mine, cites) if mine
                      else '<p class="pub-empty">No publications found under this name yet.</p>')
         ctx["member_pubs_card"] = (
@@ -774,7 +781,7 @@ def main():
         ctx["member_name"] = m["name"]
         ctx["member_title"] = m["title"]
         ctx["member_photo"] = f'{m["photo"]}?v={img_v(m["photo"])}'
-        ctx["member_links"] = member_links_html(m, labeled=True)
+        ctx["member_links"] = member_links_html(m, labeled=True, root=ctx_root)
         ctx["page_file"] = page_file
         ctx["page_title"] = m["name"]
         ctx["page_desc"] = f'{m["name"]} — {m["title"]}, {site["name"]}.'

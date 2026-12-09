@@ -30,7 +30,7 @@ build/                     output — deploy this (git-ignored)
 - **Text on a page** — edit `src/pages/*.html`, then `python3 build.py`.
 - **Team roster** — edit `src/data/team.txt` (format documented at the top of the
   file), then `python3 build.py`. Drop member photos in `src/assets/img/`. Each
-  member with a `match` string gets an auto-generated `member-<name>.html` page
+  member with a `match` string gets an auto-generated `team/<name>.html` page
   listing that person's publications.  ##TODO - definitely a place to add more customization
 - **Preview** — `./serve.sh` (or `python3 build.py --serve`).
 

@@ -27,12 +27,12 @@ Timothy J. Ley, MD | Principal Investigator | tim-ley.jpg | Ley TJ | | https://s
 Rachel Baits | PhD Candidate | rachel-baits.jpg |  | baits@wustl.edu | https://scholar.google.com/citations?user=HAHHC-sAAAAJ&hl=en |  |  |  |  |  | https://www.linkedin.com/in/rachelbaits/
 Michael Bern, MD, PhD | Instructor in Medicine | mike-bern.jpg | Bern M |  |  |  | 
 David Bernal | Research Technician | photo.jpg |  |  |  |  | 
-Rebecca Cunningham, MD, PhD | Hematology-Oncology Fellow | rebecca-cunningham.jpg |  |  |  |  |
+Rebecca Cunningham, MD, PhD | Hematology-Oncology Fellow | rebecca-cunningham.jpg |  |  | https://scholar.google.com/citations?user=mJMIn_MAAAAJ&hl=en |  |
 Dan George | Lab Manager | dan-george.jpg |  |  |  |  | 
 Nichole Helton, MS | Research Lab Supervisor | nichole-helton.jpg | Helton N |  |  |  |  |  |  |  | https://www.linkedin.com/in/nichole-helton-ab8a91345/
 Chris Miller, PhD | Associate Professor | chris-miller.jpg | Miller CA | c.a.miller@wustl.edu | https://scholar.google.com/citations?user=0ryVFl8AAAAJ | chrisamiller | https://chrismiller.science/ | https://orcid.org/0000-0003-4266-6700 | https://bsky.app/profile/chrismiller.science
 Kevin Tam | Medical Student Researcher | kevin-tam.jpg | | | | |
-Campbell Tucker-Hill | Undergraduate Researcher | photo.jpg |  |  |  |  | 
+Campbell Tucker-Hill | Undergraduate Researcher | photo.jpg |  | c.e.tucker-hill@wustl.edu |  |  | 
 
 === ALUMNI ===
 
@@ -97,11 +97,11 @@ Christopher Cole, MD, PhD* | 2010-2014 | VP, Johnson and Johnson | https://www.l
 David Russler-Germain, MD, PhD* | 2011-2015 | Assistant Professor of Medicine, Washington University | https://oncology.wustl.edu/people/david-a-russler-germain-md-phd/
 Shamika Ketkar, MS, PhD | 2013-2018 | Assistant Professor, Baylor College of Medicine | https://www.linkedin.com/in/shamika-ketkar-4b301a72/
 Yang Li, PhD | 2016-2023 | Staff Scientist, Washington University
-Kevin (Tiankai) Yin* | 2023-2026 | Medical Student, Washington University (MSTP)
+Kevin (Tiankai) Yin, PhD* | 2023-2026 | Medical Student, Washington University (MSTP)
 Bruce Hug, MD, PhD* | 1992-1996 | Principal Consultant/Owner, BAHug Clinical Development Consulting, LLC | https://www.linkedin.com/in/bruce-hug-69204213/
 
 == Master's Trainees ==
-Alice Lo, MS | 2023-2026 | Career Development activities
+Alice Lo, MS | 2023-2026 | Career development activities
 Bruce Hug, MD, PhD | 1991-1992 | Principal Consultant/Owner, BAHug Clinical Development Consulting, LLC | https://www.linkedin.com/in/bruce-hug-69204213/
 Mackenzie Ford, MD | 2004-2005 | Senior Medical Director, Global Clinical Development, Merck | https://www.linkedin.com/in/mfordmd/
 Ian Ferguson, MD | 2017-2018 | Dermatologist, Frontier Dermatology | https://www.frontierdermatology.com/provider/ian-m-ferguson-md-faad/

@@ -789,12 +789,16 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 .research-title { font-family: Cambria, Caladea, Georgia, serif; font-size: 1.125rem; font-weight: 700; margin-top: 0; margin-bottom: var(--space-2); }
 .research-desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; max-width: none; }
 
-.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-6); }
+/* 3 equal columns spanning the same width as the PI card; photos stay 195px (same as the PI photo)
+   and are centered in each card. 2 columns on tablets, 1 on phones. */
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+@media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .team-grid { grid-template-columns: 1fr; } }
 .team-card {
   background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
-  padding: var(--space-8) var(--space-6) var(--space-6);
+  padding: var(--space-6) var(--space-4) var(--space-4);
   text-align: center;
   transition: box-shadow var(--transition-slow), transform var(--transition-slow);
 }
@@ -803,7 +807,10 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 .team-info { font-size: 0.8125rem; color: var(--text-muted); font-style: italic; margin-bottom: 0; max-width: none; }
 
 .pi-card { display: grid; grid-template-columns: auto 1fr; gap: var(--space-8); align-items: center; }
-.team-photo { width: 100%; aspect-ratio: 600 / 766; object-fit: cover; margin-bottom: var(--space-3); }
+.team-photo { display: block; width: 195px; max-width: 100%; aspect-ratio: 600 / 766; object-fit: cover; margin: 0 auto var(--space-3);
+  /* same outline as the PI photo */
+  border-radius: var(--radius-xl); border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 0 1px var(--border-color), var(--shadow-md); }
 .pi-photo {
   width: 195px;
   aspect-ratio: 600 / 766;

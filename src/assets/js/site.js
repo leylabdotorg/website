@@ -19,15 +19,49 @@
     icon.className = theme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
   }
 
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-bs-theme', t === 'dark' ? 'dark' : 'light');
+    updateIcon();
+  }
+
+  function storedTheme() {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
+  }
+
   if (toggle) {
     updateIcon();
     toggle.addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-bs-theme');
-      var next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-bs-theme', next);
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
       try { localStorage.setItem('theme', next); } catch (e) {}
-      updateIcon();
     });
+  }
+
+  // Pages restored by Back/Forward (bfcache) or open in other tabs keep their
+  // old theme unless we re-sync from storage.
+  window.addEventListener('pageshow', function () {
+    var t = storedTheme();
+    if (t && t !== currentTheme()) applyTheme(t);
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'theme' && e.newValue) applyTheme(e.newValue);
+  });
+
+  // Opened from disk (file://), browsers such as Safari and Firefox keep a
+  // separate localStorage per file, so carry the choice in ?theme= on links
+  // to other local pages.
+  if (location.protocol === 'file:') {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.protocol !== 'file:' || !/\.html?$/i.test(a.pathname)) return;
+      var url = new URL(a.href);
+      url.searchParams.set('theme', currentTheme());
+      a.href = url.href;
+    }, true);
   }
 
   // ----- Mobile navbar toggle (replaces Bootstrap collapse) -----
@@ -74,11 +108,22 @@
     var input = bar.querySelector('input');
     var select = bar.querySelector('select');
     var counter = document.querySelector('[data-member-pub-count]');
+    var kindBtns = document.querySelectorAll('.pub-kind-toggle[data-member-kind]');
+    var kindsOn = { publication: true, abstract: true, other: true };  // all shown by default
+    kindBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var k = btn.getAttribute('data-member-kind');
+        kindsOn[k] = !kindsOn[k];
+        btn.classList.toggle('active', kindsOn[k]);
+        btn.setAttribute('aria-pressed', kindsOn[k] ? 'true' : 'false');
+        apply();
+      });
+    });
     function apply() {
       var q = input.value.toLowerCase().trim();
       var yr = select.value;
       var entries = list.querySelectorAll('.pub-entry');
-      var shown = 0;
+      var shown = 0, nPub = 0, nAbs = 0;
       var year = null;
       // entries follow their year header; track the current header's year
       Array.prototype.forEach.call(list.children, function (el) {
@@ -87,9 +132,11 @@
           return;
         }
         if (!el.classList.contains('pub-entry')) return;
-        var hit = (!yr || yr === year) && (!q || el.textContent.toLowerCase().indexOf(q) !== -1);
+        var kind = el.getAttribute('data-kind') || 'publication';
+        var hit = !!kindsOn[kind] && (!yr || yr === year) &&
+                  (!q || el.textContent.toLowerCase().indexOf(q) !== -1);
         el.style.display = hit ? '' : 'none';
-        if (hit) shown++;
+        if (hit) { shown++; if (kind === 'abstract') nAbs++; else nPub++; }
       });
       list.querySelectorAll('.pub-year').forEach(function (h) {
         var any = false, el = h.nextElementSibling;
@@ -100,9 +147,15 @@
         h.style.display = any ? '' : 'none';
       });
       if (counter) {
-        counter.textContent = (q || yr)
+        var filtered = q || yr || Array.prototype.some.call(kindBtns, function (b) {
+          return !kindsOn[b.getAttribute('data-member-kind')];
+        });
+        var parts = [];
+        if (nPub) parts.push(nPub + (nPub === 1 ? ' publication' : ' publications'));
+        if (nAbs) parts.push(nAbs + (nAbs === 1 ? ' abstract' : ' abstracts'));
+        counter.textContent = filtered
           ? shown + ' of ' + entries.length + ' shown'
-          : entries.length + ' publications';
+          : parts.join(' · ');
       }
     }
     input.addEventListener('input', apply);
@@ -112,7 +165,7 @@
 
   // ----- Publication filter (type toggles + text search) -----
   var searchInput = document.getElementById('pubSearch');
-  var kindToggles = document.querySelectorAll('.pub-kind-toggle');
+  var kindToggles = document.querySelectorAll('.pub-kind-toggle[data-kind]');
   var activeKinds = { publication: true };  // Abstracts / Other hidden by default
 
   function applyPubFilter() {

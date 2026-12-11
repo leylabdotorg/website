@@ -25,8 +25,10 @@
 
 <style>:root:not([data-bs-theme="dark"]) { --accent: {{ accent }}; --accent-hover: {{ accent_hover }}; }</style>
 
-<!-- light-first: honor an explicit dark choice, otherwise stay light -->
-<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-bs-theme','dark');}catch(e){}})();</script>
+<!-- light-first: honor an explicit dark choice, otherwise stay light.
+     ?theme= carries the choice between pages opened from disk (file://), where
+     browsers may not share localStorage between files. -->
+<script>(function(){var t=null;try{var m=/[?&]theme=(dark|light)\b/.exec(location.search);if(m){t=m[1];localStorage.setItem('theme',t);}else{t=localStorage.getItem('theme');}}catch(e){}if(t==='dark')document.documentElement.setAttribute('data-bs-theme','dark');})();</script>
 <noscript><style>.fade-in-section{opacity:1;transform:none}</style></noscript>
 
 <script type="application/ld+json">

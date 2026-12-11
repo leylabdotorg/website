@@ -480,7 +480,18 @@ def member_pub_controls(entries):
         f'<option value="{y}">{y}</option>' for y in years)
     if any(not e.get("year") for e in entries):
         opts += '<option value="none">In press</option>'
-    return (
+    kinds_present = [(k, label) for k, label in KIND_LABELS
+                     if any(e.get("kind", "publication") == k for e in entries)]
+    kinds = ""
+    if len(kinds_present) > 1:   # both on by default on member pages
+        kinds = (
+            '<div class="pub-kinds" role="group" aria-label="Publication types">\n'
+            + "\n".join(
+                f'<button type="button" class="pub-kind-toggle active" data-member-kind="{k}" '
+                f'aria-pressed="true">{label}</button>'
+                for k, label in kinds_present)
+            + '\n</div>\n')
+    return kinds + (
         '<div class="member-pub-controls" data-member-pub-controls>\n'
         '<input type="text" class="pub-search" placeholder="Search these publications by title, author, or journal…" '
         'aria-label="Search publications">\n'

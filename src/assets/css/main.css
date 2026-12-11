@@ -643,7 +643,7 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
   border-color: var(--accent);
 }
 [data-bs-theme="dark"] .pub-kind-toggle { background-color: var(--bg-secondary); }
-[data-bs-theme="dark"] .pub-kind-toggle.active { color: var(--bg-primary); }
+[data-bs-theme="dark"] .pub-kind-toggle.active { color: var(--accent); background-color: var(--accent-light); }
 .pub-kind-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-light); }
 
 .pub-year {

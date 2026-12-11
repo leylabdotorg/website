@@ -24,11 +24,20 @@
 # exclude 10.1158/1538-7445.am2015-169     # not actually a Ley-lab abstract
 # kind 12345678 abstract
 
-include 29628290    # The immune landscape of cancer (Immunity 2018) — Ley is a TCGA consortium investigator, not a bylined author, so the author search misses it
-include 36697834    # Author Correction: Pan-cancer analysis of whole genomes (Nature 2023) -> auto-classified "other"
-include 36697832    # Author Correction: Analyses of non-coding somatic drivers in 2,658 cancer whole genomes (Nature 2023) -> "other"
+# (removed 2026-12: The Immune Landscape of Cancer, PMID 29628290 — Ley is a consortium member only, not a bylined author)
 
 # Early Ley papers bylined "Ley T" (not "Ley TJ"), so the author search misses them:
 include 2579100     # 5-Azacytidine acts directly on both erythroid precursors and progenitors... (J Clin Invest 1985)
 include 6290076     # Differences in human alpha-, beta- and delta-globin gene expression in monkey kidney cells (Cell 1982)
 include 6572978     # "Silent" nucleotide substitution in a beta+-thalassemia globin gene activates splice site... (PNAS 1983)
+include 6186315     # Molecular defects in beta-thalassemia (Birth Defects Orig Artic Ser 1982)
+include 6664994     # "Silent" nucleotide substitution in codon 24 of a beta+ thalassemia globin gene... (Prog Clin Biol Res 1983)
+include 2413480     # Pharmacologic manipulation of fetal hemoglobin synthesis (Prog Clin Biol Res 1985)
+include 2413473     # Augmentation of hemoglobin synthesis by S-phase specific drugs in the K562 cell line (Prog Clin Biol Res 1985)
+include 2594803     # Transcriptional regulation of human gamma globin gene expression (Prog Clin Biol Res 1989)
+
+exclude 42239263    # bioRxiv preprint of "Long-read cDNA sequencing..." — superseded by Blood Neoplasia 2027 (PMID 43168795)
+exclude 34341766    # arXiv preprint of Bam-readcount — superseded by JOSS 2022 (PMID 42453900)
+exclude 36711871    # medRxiv preprint of TP53 study — superseded by Blood Advances 2023 (PMID 37339484)
+exclude 36697834    # PCAWG Author Correction — Ley is consortium investigator only (removed 2026-12 with all TCGA/PCAWG consortium papers)
+exclude 36697832    # PCAWG Author Correction — Ley is consortium investigator only (removed 2026-12)

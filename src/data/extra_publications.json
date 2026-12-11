@@ -1,7 +1,7 @@
 {
  "generated": "2026-09-07",
  "source": "one-off Google Scholar reconciliation (scripts/build_extra_publications.py)",
- "count": 155,
+ "count": 156,
  "entries": [
   {
    "n": 0,
@@ -2457,6 +2457,20 @@
    "pmid": "",
    "kind": "abstract",
    "_source": "manual 2026-12-11 (Google Scholar abstract review)"
+  },
+  {
+   "n": 0,
+   "year": "2026",
+   "title": "Heterogeneity of immune escape mechanisms in adult de novo acute myeloid leukemia",
+   "authors_html": "Yin T, Bern MD, Baits RL, Dallas NA, Li MM, Cochran HC, Bernal D, Heath SE, Kramer MH, Helton NM, George DR, Ramakrishnan SM, Miller CA, <strong>Ley TJ</strong>",
+   "authors_plain": "Yin T, Bern MD, Baits RL, Dallas NA, Li MM, Cochran HC, Bernal D, Heath SE, Kramer MH, Helton NM, George DR, Ramakrishnan SM, Miller CA, Ley TJ",
+   "journal": "Proceedings Of The National Academy Of Sciences",
+   "doi": "10.1073/pnas.2631923123",
+   "url": "https://doi.org/10.1073/pnas.2631923123",
+   "link_kind": "doi",
+   "pmid": "",
+   "kind": "publication",
+   "_source": "manual 2026-12-11 (not yet in PubMed)"
   }
  ]
 }

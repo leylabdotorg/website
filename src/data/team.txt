@@ -52,12 +52,12 @@ Timothy Graubert, MD | 1994-1998 | President, Edward P. Evans Foundation | https
 Richard Kaufman, MD | 1995-2000 | Professor, Dartmouth Geisel School of Medicine | https://www.linkedin.com/in/richard-kaufman-2555752b0/
 Christine Pham, MD | 1995-2000 | Professor, Washington University | https://rheumatology.wustl.edu/research-2/research/pham-lab/
 Peter Westervelt, MD, PhD | 1997-2001 | Professor, Harvard University
-Rajesh Behl, MBBS | 1999-2001 | Medical Oncologist and Research Director, Epic Care | https://www.linkedin.com/in/rajesh-behl-8913076/
+Rajesh Behl, MBBS | 1999-2001 | Medical Oncologist and Research Director, Epic Care
 Jessica Pollock, PhD | 1997-2001 | Retired
 Paula Revell, PhD | 2001-2004 | Assistant Professor, Baylor College of Medicine
 William Grossman, MD, PhD | 2002-2004 | Interim/Fractional CMO (Hexagon Bio, LTZ Therapeutics) and Co-Founder, oncology start-ups | https://www.linkedin.com/in/william-grossman-md-phd-7958018/
 Matt Walter, MD | 2001-2005 | Professor of Medicine, Washington University | https://profiles.wustl.edu/en/persons/matthew-walter/
-Zhi Hong Lu, PhD | 1996-2006 | Associate Professor of Radiation Oncology, Washington University | https://radonc.wustl.edu/people/zhi-hong-lu/
+Zhi Hong Lu, PhD | 1996-2006 | Associate Professor of Radiation Oncology, Washington University
 Wenlin Yuan, PhD | 2003-2007 | Senior Scientist, Loxo Oncology / Eli Lilly | https://www.linkedin.com/in/wenlin-yuan-aba29218/
 Geoffrey Uy, MD | 2005-2007 | Professor, Washington University | https://oncology.wustl.edu/people/geoffrey-l-uy-md/
 Todd Fehniger, MD, PhD | 2005-2008 | Professor, Washington University | https://www.fehnigerlab.org/
@@ -85,13 +85,13 @@ Jon Heusel, MD, PhD* | 1989-1994 | Emeritus Professor, Washington University
 Jay Grisolano, PhD | 1991-1997 | Director, Kantar Health
 Deb MacIvor, PhD | 1993-1997 | Product Manager, EMD Millipore Corporation
 Sujan Shresta, PhD | 1993-1999 | Professor, La Jolla Institute of Allergy & Immunology
-Dori Thomas, PhD | 1996-2001 | CEO, Synthesis Therapeutics
+Dori Thomas-Karyat, PhD | 1996-2001 | CEO, Synthesis Therapeutics | https://www.linkedin.com/in/dorithomaskaryat/
 Hilary Johnson, MD, PhD* | 1997-2002 | Private Practice, University of Iowa
 Andrew Lane, MD, PhD* | 2000-2004 | Professor, Dana-Farber Cancer Institute
 Andy Bredemeyer, PhD | 2001-2006 | Associate Director, Illumina | https://www.linkedin.com/in/andybredemeyer/
 Sheng Cai, MD, PhD* | 2004-2009 | Assistant Attending, Memorial Sloan Kettering | https://www.mskcc.org/cancer-care/doctors/sheng-cai
 Nicole Grieselhuber, MD, PhD* | 2001-2005 | Assistant Professor of Medicine, Ohio State
-Margaret Young, MD, PhD* | 2007-2011 | Assistant Professor of Pediatrics, Washington University
+Margaret Ferris, MD, PhD* | 2007-2011 | Assistant Professor of Pediatrics, Washington University | https://pediatrics.wustl.edu/people/margaret-ferris-md-phd/
 Cheng 'Cynthia' Li, PhD | 2008-2014 | Senior Director, External Innovation Oncology, Eli Lilly | https://www.linkedin.com/in/cheng-cynthia-li-phd-3a170423/
 Christopher Cole, MD, PhD* | 2010-2014 | VP, Johnson & Johnson | https://www.linkedin.com/in/christopher-cole-md-phd/
 David Russler-Germain, MD, PhD* | 2011-2015 | Assistant Professor of Medicine, Washington University | https://oncology.wustl.edu/people/david-a-russler-germain-md-phd/

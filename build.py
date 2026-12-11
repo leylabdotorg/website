@@ -780,7 +780,7 @@ def main():
         pubs_body = (pub_list_grouped(mine, cites) if mine
                      else '<p class="pub-empty">No publications found under this name yet.</p>')
         ctx["member_pubs_card"] = (
-            '<div class="section-card">\n<h3 style="margin-top: 0;">Publications</h3>\n'
+            '<div class="section-card">\n<h3 style="margin-top: 0;">Publications from the Ley Lab</h3>\n'
             '<p class="member-note">Automatically compiled from the lab\'s publication list by '
             'matching author name; may be incomplete or include name collisions.</p>\n'
             f'{member_pub_controls(mine)}<div data-member-pub-list>\n{pubs_body}\n</div>\n</div>'

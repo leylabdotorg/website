@@ -274,7 +274,10 @@ def load_bios(path):
 def bio_paras(paras):
     # *text* in bios.txt renders as italics (e.g. gene names: *DNMT3A*).
     def fmt(x):
-        return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", _html.escape(x, quote=False))
+        s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", _html.escape(x, quote=False))
+        # <a href="https://...">text</a> written in bios.txt becomes a real link (http/https only)
+        return re.sub(r'&lt;a href="(https?://[^"<>&\s]+)"&gt;(.*?)&lt;/a&gt;',
+                      r'<a href="\1" target="_blank" rel="noopener">\2</a>', s)
     return "\n".join(f'<p class="member-bio">{fmt(x)}</p>' for x in paras)
 
 

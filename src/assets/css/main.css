@@ -658,7 +658,7 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 .pub-year::after { display: none; }
 .pub-year + .pub-entry { border-top: none; }
 
-.member-bio { max-width: none; }
+.member-bio { max-width: none; overflow-wrap: anywhere; }
 .member-affil { margin: var(--space-1) 0 0; max-width: none; font-size: 0.9375rem; color: var(--text-secondary); }
 .member-note { max-width: none; font-size: 0.8125rem; color: var(--text-muted); font-style: italic; margin-bottom: var(--space-4); }
 .pi-name-link { color: inherit; }
@@ -791,9 +791,9 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 
 /* 3 equal columns spanning the same width as the PI card; photos stay 195px (same as the PI photo)
    and are centered in each card. 2 columns on tablets, 1 on phones. */
-.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
-@media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .team-grid { grid-template-columns: 1fr; } }
+.team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+@media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .team-grid { grid-template-columns: minmax(0, 1fr); } }
 .team-card {
   background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
   border: 1px solid var(--border-color);
@@ -995,9 +995,22 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: var(--spac
 }
 @media (max-width: 640px) {
   .footer-grid { grid-template-columns: 1fr; gap: var(--space-6); }
-  .pi-card { grid-template-columns: 1fr; text-align: center; }
+  .pi-card { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .pi-card > * { min-width: 0; }
   .pi-photo { margin: 0 auto; }
   .pi-links { justify-content: center; }
+  /* the labeled link grid is 2 x 14rem wide on desktop: single column on phones so nothing overflows */
+  .pi-links.labeled { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .pi-links.labeled .cv-btn { justify-self: center; }
+  .pi-name, .member-affil, .icon-link-text { overflow-wrap: anywhere; }
+  /* alumni: names (and links) only, as a plain list; groups start collapsed (see site.js) */
+  .alumni-table, .alumni-table tbody { display: block; }
+  .alumni-table thead, .alumni-table td:nth-child(2), .alumni-table td:nth-child(3) { display: none; }
+  .alumni-table tr { display: block; }
+  .alumni-table td:first-child { display: block; padding: var(--space-2) 0; }
+  /* group heading: put the '* = MSTP' note on its own line instead of squeezing it between title and count */
+  .alumni-group { flex-wrap: wrap; row-gap: 0; }
+  .alumni-note { order: 3; flex-basis: 100%; padding-left: 1.4em; }
   .dated-list li { grid-template-columns: 1fr; gap: var(--space-1); }
 }
 

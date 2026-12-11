@@ -445,4 +445,9 @@
       arrows();
     }
   })();
+
+  // Alumni groups start collapsed on phones (tap a heading to expand).
+  if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
+    document.querySelectorAll('.alumni-section[open]').forEach(function (d) { d.removeAttribute('open'); });
+  }
 })();

@@ -472,8 +472,8 @@ def pub_list_grouped(entries, cites):
 
 
 def member_pub_controls(entries):
-    """Search box + year selector, only for people with more than 10 publications."""
-    if len(entries) <= 10:
+    """Search box + year selector, for anyone with more than one publication."""
+    if len(entries) <= 1:
         return ""
     years = sorted({e["year"] for e in entries if e.get("year")}, reverse=True)
     opts = '<option value="">All years</option>' + "".join(
